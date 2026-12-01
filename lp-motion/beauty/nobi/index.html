@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nobi｜マシンピラティスで背中をのばす50分（制作サンプル）</title>
+<meta name="description" content="マシンピラティススタジオ nobi の体験レッスン予約ページ。少人数で、デスクワークで丸まった背中をのばす50分。※ポートフォリオ用の架空のサイトです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* 生の色 */
+  --c-white:#FFFFFF; --c-ink:#1F3B39; --c-lake:#2B6C69; --c-stone:#E9E7E3; --c-apricot:#F29A63; --c-sub:#5D6B6A;
+  /* 役割の色 */
+  --page-bg:var(--c-white); --page-fg:var(--c-ink);
+  --fv-fg:var(--c-white); --fv-card:var(--c-white); --fv-card-fg:var(--c-ink);
+  --pn-bg:var(--c-white); --pn-fg:var(--c-ink); --pn-sub:var(--c-sub); --pn-line:var(--c-stone);
+  --kd-bg:var(--c-lake); --kd-fg:var(--c-white);
+  --st-bg:var(--c-white); --st-fg:var(--c-ink); --st-sub:var(--c-sub); --st-line:var(--c-ink);
+  --pr-bg:var(--c-lake); --pr-fg:var(--c-white);
+  --ct-bg:var(--c-white); --ct-fg:var(--c-ink); --ct-sub:var(--c-sub); --ct-panel:var(--c-stone);
+  --cta-bg:var(--c-apricot); --cta-fg:var(--c-ink); --carriage:var(--c-apricot);
+  /* 文字 */
+  --ff-ja:"Zen Kaku Gothic New",system-ui,sans-serif; --ff-en:"Josefin Sans","Zen Kaku Gothic New",sans-serif;
+  --fs-display:17.2vw; --fs-num:clamp(84px,15vh,170px); --fs-h2:clamp(28px,3.2vw,48px); --fs-lead:clamp(17px,1.35vw,20px);
+  --fs-body:17px; --fs-small:13px;
+  /* 余白・枠 */
+  --max:1440px; --gutter:clamp(20px,4vw,64px); --bleed:calc(var(--gutter) + max(0px, (100vw - var(--max)) / 2)); --sec-y:clamp(72px,8vw,128px);
+  --t-react:.2s; --t-in:.8s; --t-switch:1.2s;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--page-bg);color:var(--page-fg);font-family:var(--ff-ja);font-size:var(--fs-body);font-weight:400;line-height:1.85;letter-spacing:.05em;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+p{word-break:auto-phrase;text-wrap:pretty}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.jp-head{word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+.en{font-family:var(--ff-en);font-weight:300}
+
+.ph{position:relative;width:100%;background:#C9C4BC;color:#3a3a3a;font-size:12px;line-height:1.6;letter-spacing:.02em;padding:16px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.ph b{font-weight:500;color:#1F3B39}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 32px;background:var(--cta-bg);color:var(--cta-fg);font-weight:500;font-size:16px;letter-spacing:.08em;text-decoration:none;white-space:nowrap;transition:transform var(--t-react) ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:2px solid var(--c-ink);outline-offset:3px}
+
+/* レールと台（主役） */
+.rail{position:relative;height:12px}
+.rail::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;opacity:.6}
+.rail i{position:absolute;left:0;top:0;width:clamp(56px,7vw,110px);height:12px;background:var(--carriage)}
+
+/* ヘッダー */
+.hd{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--c-white);color:var(--c-ink);transition:transform .35s ease,background-color .35s ease,color .35s ease}
+.hd.is-hidden{transform:translateY(-100%)}
+.hd-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+.hd-logo{text-decoration:none;display:flex;align-items:baseline;gap:12px;line-height:1}
+.hd-logo b{font-family:var(--ff-en);font-weight:400;font-size:26px;letter-spacing:.12em}
+.hd-logo small{font-family:var(--ff-en);font-size:12px;letter-spacing:.14em}
+.hd-nav{display:flex;align-items:center;gap:32px;font-size:14px}
+.hd-nav a:not(.btn){text-decoration:none}
+.hd-nav .btn{min-height:44px;padding:0 20px;font-size:14px}
+@media (max-width:767px){.hd-nav a:not(.btn){display:none}.hd-logo{gap:8px}.hd-logo b{font-size:22px}.hd-logo small{font-size:10px;letter-spacing:.1em}.hd-in{height:60px}}
+
+/* 01 FV */
+.fv{position:relative;min-height:100svh;overflow:hidden;background:var(--c-lake);color:var(--fv-fg);display:flex;flex-direction:column}
+.fv-photo{position:absolute;inset:0}
+.fv-photo > *{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fv-big{position:relative;z-index:2;margin-top:clamp(76px,10vh,110px);padding:0 3vw;font-family:var(--ff-en);font-weight:300;font-size:var(--fs-display);line-height:.85;letter-spacing:-.01em;white-space:nowrap;text-align:center}
+.fv-big span{display:inline-block}
+.fv-low{position:relative;z-index:2;margin-top:auto;padding-bottom:28px}
+.fv-card{display:inline-block;background:var(--fv-card);color:var(--fv-card-fg);padding:clamp(24px,3vw,40px) clamp(24px,3vw,44px);max-width:min(560px,100%)}
+.fv-h1{font-size:var(--fs-h2);font-weight:300;line-height:1.35;letter-spacing:.03em}
+.fv-card .btn{margin-top:24px}
+.fv-rail{margin-top:28px;color:var(--c-white)}
+
+/* 02 悩み */
+.pn{background:var(--pn-bg);color:var(--pn-fg);padding:var(--sec-y) 0;overflow:hidden}
+.pn-grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:start}
+.pn-fig{grid-column:1 / span 6;grid-row:1 / span 2;margin-left:calc(-1 * var(--bleed))}
+.pn-fig .ph,.pn-fig img{aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;width:100%}
+.pn-head{grid-column:5 / span 8;grid-row:1;position:relative;z-index:2;padding-top:clamp(32px,5vw,80px)}
+.pn-tc{font-family:var(--ff-en);font-weight:300;font-size:clamp(64px,11vw,176px);line-height:.85;letter-spacing:-.02em;white-space:nowrap}
+.pn-tc-label{margin-top:14px;font-size:15px;letter-spacing:.12em;color:var(--pn-sub);line-height:1.6}
+.pn-body{grid-column:8 / span 5;grid-row:2;margin-top:48px}
+.pn-h2{font-size:var(--fs-h2);font-weight:300;line-height:1.3}
+.pn-lead{margin-top:20px;font-size:var(--fs-lead);line-height:1.9}
+.pn-list{margin-top:32px;border-top:1px solid var(--pn-fg)}
+.pn-list li{padding:18px 0;border-bottom:1px solid var(--pn-line);font-size:19px;line-height:1.6;font-weight:500}
+
+/* 03 見せ場 */
+.kd{background:var(--kd-bg);color:var(--kd-fg)}
+.kd-stage{display:flex;flex-direction:column;justify-content:center;padding:clamp(80px,10vh,96px) 0 clamp(20px,3vh,32px);overflow:hidden}
+.kd-head{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:end}
+.kd-h2{grid-column:1 / span 5;font-size:var(--fs-h2);font-weight:300;line-height:1.3}
+.kd-lead{grid-column:7 / span 5;font-size:var(--fs-lead);line-height:1.8}
+.kd-viewport{margin-top:clamp(16px,2.5vh,28px)}
+.kd-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding:0 var(--gutter);max-width:var(--max);margin:0 auto}
+.kd-frame{min-width:0}
+.is-anim .kd-track{display:flex;gap:4vw;width:max-content;max-width:none;margin:0}
+.is-anim .kd-frame{width:min(56vw,calc((100svh - 360px) * 1.5));flex:none}
+.is-anim .kd-num{position:relative;z-index:2;margin-top:calc(var(--fs-num) * -.42);text-shadow:none}
+.is-anim .kd-cap{align-items:flex-end}
+.kd-frame .ph,.kd-frame img{aspect-ratio:3/2;object-fit:cover;width:100%}
+.kd-cap{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.is-anim .kd-cap{flex-direction:row;align-items:flex-start;gap:24px}
+.kd-num{font-family:var(--ff-en);font-weight:300;font-size:var(--fs-num);line-height:.8;letter-spacing:-.02em;flex:none}
+.kd-num small{font-size:.22em;letter-spacing:.06em;margin-left:.1em}
+.kd-cap h3{font-size:22px;font-weight:500;letter-spacing:.1em;line-height:1.4}
+.kd-cap h3 span{display:block;font-family:var(--ff-en);font-size:13px;font-weight:300;letter-spacing:.14em;opacity:.85}
+.kd-cap div p{margin-top:8px;font-size:16px;line-height:1.8}
+.kd-rail{margin-top:clamp(14px,2vh,24px);color:var(--c-white)}
+
+/* 04 スタジオ：写真は右端まで出し、下の料金の面にまたがる */
+.st{--st-over:clamp(80px,10vw,160px);background:var(--st-bg);color:var(--st-fg);padding:var(--sec-y) 0 0;position:relative;z-index:2;overflow-x:clip}
+.st-grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:start}
+.st-side{grid-column:1 / span 5;grid-row:1;padding-bottom:40px}
+.st-photo{grid-column:7 / span 6;grid-row:1;margin-right:calc(-1 * var(--bleed));margin-bottom:calc(-1 * var(--st-over))}
+.st-photo .ph,.st-photo img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.st-h2{font-size:var(--fs-h2);font-weight:300;line-height:1.3}
+.st-facts{display:grid;grid-template-columns:1fr;row-gap:22px;margin-top:36px}
+.st-facts li{border-top:1px solid var(--st-line);padding-top:18px}
+.st-facts h3{font-size:19px;font-weight:500;line-height:1.5;letter-spacing:.06em}
+.st-facts p{margin-top:6px;font-size:16px;line-height:1.8;color:var(--st-fg)}
+
+/* 05 料金：上の写真が右上にかかる */
+.pr{--pr-top:clamp(56px,6vw,96px);background:var(--pr-bg);color:var(--pr-fg);padding:var(--pr-top) 0 var(--sec-y)}
+.pr-grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:start}
+.pr-main{grid-column:1 / span 5}
+.pr-label{font-size:var(--fs-lead);line-height:1.6}
+.pr-price{font-family:var(--ff-en);font-weight:300;font-size:clamp(72px,10vw,168px);line-height:.9;letter-spacing:-.02em;margin-top:16px;white-space:nowrap}
+.pr-tax{margin-top:10px;font-size:14px;letter-spacing:.08em}
+.pr-h2{font-size:var(--fs-h2);font-weight:300;line-height:1.3;margin-bottom:20px}
+.pr-right{grid-column:7 / span 6;margin-top:calc(clamp(80px,10vw,160px) - var(--pr-top) + 48px)}
+.pr-table{border-top:1px solid var(--pr-fg)}
+.pr-table div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.45);font-size:19px}
+.pr-table dd{font-family:var(--ff-en);font-size:28px;letter-spacing:.04em;white-space:nowrap}
+.pr-note{margin-top:16px;font-size:14px;line-height:1.8}
+
+/* 06 CTA：白い面が写真の左端に重なり、情報の面が写真の下辺をまたぐ */
+.ct{background:var(--ct-bg);color:var(--ct-fg);padding:var(--sec-y) 0 calc(var(--sec-y) + 40px);overflow:hidden}
+.ct-grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:center}
+.ct-main{grid-column:1 / span 7;grid-row:1;position:relative;z-index:2;background:var(--ct-bg);padding:clamp(32px,4vw,56px) clamp(32px,4vw,56px) clamp(32px,4vw,56px) 0}
+.ct-fig{grid-column:7 / span 6;grid-row:1;position:relative;margin-right:calc(-1 * var(--bleed))}
+.ct-fig img,.ct-fig .ph{aspect-ratio:4/5;object-fit:cover;width:100%}
+.ct-h2{font-size:clamp(32px,4.2vw,64px);font-weight:300;line-height:1.25;letter-spacing:.02em}
+.ct-body{margin-top:28px;font-size:var(--fs-lead);line-height:1.9;max-width:30em}
+.ct-info{position:absolute;left:-12%;bottom:-40px;width:min(440px,88%);background:var(--ct-panel);padding:24px 28px}
+.ct-info div{display:flex;gap:20px;padding:10px 0;border-bottom:1px solid rgba(31,59,57,.25);font-size:16px}
+.ct-info div:last-child{border-bottom:0}
+.ct-info dd{word-break:keep-all;overflow-wrap:anywhere}
+.ct-info dt{width:4.5em;flex:none;color:var(--ct-sub);font-size:14px}
+.ct-act{margin-top:36px;display:flex;align-items:center;gap:32px}
+.ct-rail{flex:1;color:var(--c-ink)}
+.ct-rail i{left:auto;right:0}
+
+.ft{background:var(--c-ink);color:var(--c-white);padding:36px 0;font-size:var(--fs-small);line-height:1.8}
+.ft-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
+
+/* 狭い幅 */
+@media (max-width:899px){
+  .kd-head,.pr-grid{display:block}
+  .pn-grid,.st-grid,.ct-grid{display:flex;flex-direction:column}
+  .pn-head{order:1;padding-top:0;margin-bottom:24px}
+  .pn-fig{order:2;margin:0 calc(-1 * var(--gutter))}
+  .pn-fig img{aspect-ratio:4/3}
+  .pn-body{order:3;margin-top:32px}
+  .kd-lead{margin-top:16px}
+  .kd-track{grid-template-columns:1fr;row-gap:48px}
+  .is-anim .kd-frame{width:min(84vw,560px)}
+  .st{--st-over:56px}
+  .st-photo{order:2;margin:0 calc(-1 * var(--gutter)) calc(-1 * var(--st-over))}
+  .st-side{order:1;padding-bottom:32px}
+  .pr{padding-top:104px}
+  .pr-right{margin-top:36px}
+  .ct-main{padding:0 0 32px}
+  .ct-fig{margin:0 calc(-1 * var(--gutter));order:2}
+  .ct-info{position:relative;left:auto;bottom:auto;width:auto;margin:-48px var(--gutter) 0}
+  .ct{padding-bottom:var(--sec-y)}
+  .ct-act{flex-direction:column;align-items:stretch;gap:24px}
+  .ct-act .btn{width:100%}
+}
+@media (max-width:767px){
+  :root{--sec-y:clamp(72px,18vw,100px);--fs-num:clamp(64px,10vh,96px)}
+  .fv-big{margin-top:84px}
+  .fv-card{display:block}
+  .fv-photo > *{object-position:80% 50%}
+  .fv-card .btn{width:100%}
+  .kd-cap{gap:16px}
+  .is-anim .kd-frame img{aspect-ratio:1/1}
+  .kd-stage{padding-top:76px}
+  .kd-cap h3{font-size:19px}
+  .kd-cap div p{font-size:14px}
+}
+
+/* 動き：JS が動いた時だけ */
+.is-anim .kd-viewport{overflow:hidden}
+.is-anim .kd-stage{min-height:100svh}
+@media (prefers-reduced-motion:reduce){.btn,.hd{transition:none}}
+</style>
+</head>
+<body>
+<header class="hd" id="hd">
+  <div class="wrap hd-in">
+    <a class="hd-logo" href="#top" aria-label="nobi トップへ"><b>nobi</b><small>MACHINE PILATES</small></a>
+    <nav class="hd-nav" aria-label="ページ内">
+      <a href="#kd">体験の流れ</a>
+      <a href="#pr">料金</a>
+      <a class="btn" href="#ct">体験を予約</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 01 FV -->
+  <section class="fv" id="top">
+    <div class="fv-photo">
+      <img src="images/fv-reformer.jpg" width="1536" height="864" alt="午後の日差しが入るスタジオで、マシンの上に体を長くのばす女性" fetchpriority="high">
+    </div>
+    <p class="fv-big" aria-label="Lengthen"><span>L</span><span>E</span><span>N</span><span>G</span><span>T</span><span>H</span><span>E</span><span>N</span></p>
+    <div class="wrap fv-low">
+      <div class="fv-card">
+        <h1 class="fv-h1 jp-head">マシンピラティスで<wbr>背中をのばす50分</h1>
+        <a class="btn" href="#ct">体験レッスンを予約する</a>
+      </div>
+      <div class="rail fv-rail" aria-hidden="true"><i id="fvCar"></i></div>
+    </div>
+  </section>
+
+  <!-- 02 悩み -->
+  <section class="pn" id="pn">
+    <div class="wrap">
+      <div class="pn-grid">
+        <figure class="pn-fig">
+          <img src="images/pn-desk.jpg" width="1024" height="1280" alt="夕方のオフィスで、ノートパソコンに向かう女性の後ろ姿" loading="lazy">
+        </figure>
+        <div class="pn-head"><p class="pn-tc" aria-label="9時から18時">9:00–18:00</p>
+        <p class="pn-tc-label">座ったままの一日</p></div>
+        <div class="pn-body">
+          <h2 class="pn-h2 jp-head">気づけば今日も<wbr>背中が丸い</h2>
+          <p class="pn-lead">デスクに向かう時間が長いと、肩や首が前に出たまま一日が終わります。</p>
+          <ul class="pn-list">
+            <li>夕方には、肩と首がいつも重い</li>
+            <li>写真に写る自分の姿勢が気になる</li>
+            <li>ジムに入会しても続かなかった</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 見せ場：体験レッスンの50分 -->
+  <section class="kd" id="kd">
+    <div class="kd-stage" id="kdStage">
+      <div class="wrap kd-head">
+        <h2 class="kd-h2 jp-head">体験レッスンの<wbr>50分</h2>
+        <p class="kd-lead">マシンのばねが動きを支えるので、運動が久しぶりでも始めやすいです。</p>
+      </div>
+      <div class="kd-viewport">
+        <ol class="kd-track" id="kdTrack">
+          <li class="kd-frame">
+            <img src="images/kd-1.jpg" width="1536" height="1024" alt="マシンに仰向けになり、足でバーを押す女性" loading="lazy">
+            <div class="kd-cap"><p class="kd-num" aria-hidden="true">15<small>min</small></p><div><h3><span>0–15 min</span>整える</h3><p>呼吸を整え、足でバーを押しながら体の軸を確かめます。</p></div></div>
+          </li>
+          <li class="kd-frame">
+            <img src="images/kd-2.jpg" width="1536" height="1024" alt="マシンに膝立ちで、ストラップを引く女性" loading="lazy">
+            <div class="kd-cap"><p class="kd-num" aria-hidden="true">35<small>min</small></p><div><h3><span>15–35 min</span>動かす</h3><p>ストラップを使って、背中と肩まわりをゆっくり動かします。</p></div></div>
+          </li>
+          <li class="kd-frame">
+            <img src="images/kd-3.jpg" width="1536" height="1024" alt="マシンの横に立ち、片腕を上へのばす女性" loading="lazy">
+            <div class="kd-cap"><p class="kd-num" aria-hidden="true">50<small>min</small></p><div><h3><span>35–50 min</span>のばす</h3><p>最後はマシンを降りて立ち、鏡で背すじを見てみます。</p></div></div>
+          </li>
+        </ol>
+      </div>
+      <div class="wrap"><div class="rail kd-rail" aria-hidden="true"><i id="kdCar"></i></div></div>
+    </div>
+  </section>
+
+  <!-- 04 スタジオ -->
+  <section class="st" id="st">
+    <div class="wrap st-grid">
+      <div class="st-side"><h2 class="st-h2 jp-head">仕事帰りに寄って<wbr>約70分で帰れる</h2>
+      <ul class="st-facts">
+        <li><h3>1回の定員は4名まで</h3><p>インストラクターが、一人ひとりの動きを見ながら進めます。</p></li>
+        <li><h3>マシンは1人1台</h3><p>順番を待つ時間がなく、50分しっかり動けます。</p></li>
+        <li><h3>更衣室とパウダールーム</h3><p>仕事帰りに着替えて、そのまま帰れます。</p></li>
+      </ul></div>
+      <figure class="st-photo">
+        <img src="images/st-studio.jpg" width="1536" height="864" alt="大きな窓の前にマシンが4台並ぶ、明るいスタジオ" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 05 料金 -->
+  <section class="pr" id="pr">
+    <div class="wrap pr-grid">
+      <div class="pr-main">
+        <h2 class="pr-h2">料金</h2>
+        <p class="pr-label">体験レッスン 50分</p>
+        <p class="pr-price">¥3,300</p>
+        <p class="pr-tax">税込</p>
+      </div>
+      <div class="pr-right">
+      <dl class="pr-table">
+        <div><dt>月4回コース</dt><dd>¥19,800</dd></div>
+        <div><dt>月8回コース</dt><dd>¥35,200</dd></div>
+        <div><dt>マンツーマン 1回</dt><dd>¥8,800</dd></div>
+      </dl>
+      <p class="pr-note">料金はすべて税込です。体験レッスンの当日に入会を決める必要はありません。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 CTA -->
+  <section class="ct" id="ct">
+    <div class="wrap">
+      <div class="ct-grid">
+        <div class="ct-main">
+        <h2 class="ct-h2 jp-head">まずは50分<wbr>マシンに乗ってみる</h2>
+        <p class="ct-body">体験レッスンでは、今の姿勢や気になるところをうかがってから始めます。ウェアの貸し出しがあるので、手ぶらでも来られます。</p>
+        <div class="ct-act">
+          <a class="btn" href="#ct" id="ctBtn">体験レッスンを予約する</a>
+          <div class="rail ct-rail" aria-hidden="true"><i></i></div>
+        </div>
+        </div>
+        <figure class="ct-fig">
+          <img src="images/ct-door.jpg" width="1024" height="1280" alt="レッスンを終えて、スタジオの入口で振り返って笑う女性" loading="lazy">
+          <dl class="ct-info">
+          <div><dt>時間</dt><dd>50分<wbr>（着替えを入れて<wbr>約70分）</dd></div>
+          <div><dt>場所</dt><dd>〇〇駅<wbr> 徒歩4分</dd></div>
+          <div><dt>持ち物</dt><dd>動きやすい服・水<wbr>（ウェアの<wbr>貸し出しあり）</dd></div>
+        </dl>
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap ft-in">
+    <p>nobi machine pilates（架空のスタジオ）</p>
+    <p>※本ページはポートフォリオ用に制作した架空のサイトです。写真はAIで生成したイメージで、実在の人物・店舗とは関係ありません。</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ヘッダー：下へ動かす間は隠す。FV を過ぎたら白い地に */
+  var hd=document.getElementById('hd'),lastY=0,fv=document.getElementById('top');
+  function onScroll(){
+    var y=window.scrollY;
+    if(y>lastY+4&&y>120)hd.classList.add('is-hidden');else if(y<lastY-4)hd.classList.remove('is-hidden');
+    lastY=y;
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+
+  if(typeof gsap==='undefined'||reduce)return;
+  gsap.registerPlugin(ScrollTrigger);
+  document.documentElement.classList.add('is-anim');
+
+  if(typeof Lenis!=='undefined'){
+    var lenis=new Lenis({lerp:.12});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){lenis.raf(t*1000)});
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');if(id.length>1&&document.querySelector(id)){e.preventDefault();lenis.scrollTo(id)}})});
+  }
+
+  /* 台の位置（レールの幅に対する割合） */
+  function carX(car,p){var rail=car.parentNode;return (rail.clientWidth-car.offsetWidth)*p}
+
+  /* 01 FV の登場 */
+  var fvCar=document.getElementById('fvCar');
+  gsap.timeline({defaults:{ease:'power3.out',duration:.8}})
+    .from('.fv-big span',{yPercent:60,opacity:0,stagger:.04,duration:1})
+    .from('.fv-card',{y:24,opacity:0},'<.3')
+    .fromTo(fvCar,{x:0},{x:function(){return carX(fvCar,.12)},duration:1.2,ease:'power2.inOut'},'<.2');
+
+  /* 02・04・05 の登場（控えめ） */
+  gsap.utils.toArray('.pn-list li,.st-facts li,.pr-table div').forEach(function(el,i){
+    gsap.from(el,{y:20,opacity:0,duration:.6,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',toggleActions:'play none none reverse'}});
+  });
+
+  /* 03 見せ場：台がすべり、枠の列が横へ流れる。画面に入りきる枠だけを見せる */
+  var track=document.getElementById('kdTrack'),frames=[].slice.call(track.children),kdCar=document.getElementById('kdCar'),vp=track.parentNode;
+  var sw=1.2,cur=0;
+  function offset(i){var max=Math.max(0,track.scrollWidth-vp.clientWidth);return Math.min(frames[i].offsetLeft-frames[0].offsetLeft,max)}
+  function alphaOf(i,b){
+    var left=frames[i].offsetLeft-offset(b),right=left+frames[i].offsetWidth;
+    if(right<1||left>vp.clientWidth-1)return 0;
+    return i===b?1:.4;
+  }
+  var caps=frames.map(function(f){return f.querySelector('.kd-cap')});
+  function go(b,dur){
+    if(!dur){gsap.set(track,{x:-offset(b)});gsap.set(kdCar,{x:carX(kdCar,(b+1)/3)});frames.forEach(function(f,i){gsap.set(f,{autoAlpha:alphaOf(i,b)});gsap.set(caps[i],{autoAlpha:i===b?1:0})});return}
+    gsap.to(track,{x:-offset(b),duration:dur,ease:'power2.inOut',overwrite:true});
+    gsap.to(kdCar,{x:carX(kdCar,(b+1)/3),duration:dur,ease:'power2.inOut',overwrite:true});
+    frames.forEach(function(f,i){gsap.to(f,{autoAlpha:alphaOf(i,b),duration:dur*.6,ease:'power1.out',overwrite:true});gsap.to(caps[i],{autoAlpha:i===b?1:0,duration:i===b?.6:.3,delay:i===b?dur*.5:0,overwrite:true})});
+  }
+  go(0,0);
+  ScrollTrigger.create({
+    trigger:'#kd',start:'top top',end:'+=200%',pin:'#kdStage',pinSpacing:true,anticipatePin:1,
+    onUpdate:function(self){var p=self.progress,b=p<.33?0:p<.66?1:2;if(b!==cur){cur=b;go(b,sw)}},
+    onRefresh:function(){go(cur,0)}
+  });
+
+  /* 06 CTA：台が右端へすべって止まる */
+  var ctCar=document.querySelector('.ct-rail i');
+  gsap.fromTo(ctCar,{x:function(){return -(ctCar.parentNode.clientWidth-ctCar.offsetWidth)}},{x:0,duration:sw,ease:'power2.inOut',scrollTrigger:{trigger:'.ct-act',start:'top 80%',toggleActions:'play none none reverse',invalidateOnRefresh:true}});
+})();
+</script>
+</body>
+</html>

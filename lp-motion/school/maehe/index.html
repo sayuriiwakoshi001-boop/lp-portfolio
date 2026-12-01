@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>こどもロボット教室 マエヘ｜90分の無料体験会（制作サンプル）</title>
+<meta name="description" content="小学3〜6年生のための、こどもロボット教室「マエヘ」の体験会の申込ページ。90分で、ロボットを組み立て、ブロックのプログラムでゴールまで走らせます。※ポートフォリオ用の架空のサイトです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@500;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* 生の色 */
+  --white:#FFFFFF;--graphite:#22252B;--lime:#B6F01E;--floor:#EEF0F2;--gray:#5B616B;
+  /* 役割の色 */
+  --bg:var(--white);--text:var(--graphite);--sub:var(--gray);--path:var(--lime);--path-edge:var(--graphite);--btn:var(--lime);--btn-text:var(--graphite);--kd-bg:var(--floor);--pr-bg:var(--lime);
+  /* 文字 */
+  --ff:"M PLUS 1p",system-ui,sans-serif;--ff-num:"Space Grotesk","M PLUS 1p",sans-serif;
+  --fs-fv:clamp(40px,5.6vw,92px);--fs-90:clamp(120px,15vw,240px);--fs-0:clamp(120px,16vw,260px);--fs-h2:clamp(28px,3.4vw,48px);
+  --fs-lead:clamp(18px,1.4vw,20px);--fs-small:13px;
+  /* 余白・枠 */
+  --max:1440px;--gutter:clamp(20px,4vw,64px);--sec:clamp(88px,11vw,160px);
+  --bleed:calc(var(--gutter) + max(0px,(100vw - var(--max))/2));
+  --t-fast:.2s;--t-in:.8s;--t-sw:1.2s;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{background:var(--bg);color:var(--text);font-family:var(--ff);font-weight:500;font-size:16px;line-height:1.9;letter-spacing:.04em;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{position:relative;max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+h1,h2,h3{font-weight:800;letter-spacing:.01em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+p,li,dd{word-break:auto-phrase;text-wrap:pretty}
+.sec{position:relative;padding:var(--sec) 0}
+.h2{font-size:var(--fs-h2);line-height:1.35}
+.lead{font-size:var(--fs-lead);margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;border-radius:8px;background:var(--btn);color:var(--btn-text);font-weight:800;font-size:18px;letter-spacing:.06em;text-decoration:none;box-shadow:inset 0 0 0 3px var(--graphite);transition:transform var(--t-fast),box-shadow var(--t-fast)}
+.btn:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 3px var(--graphite),0 6px 0 var(--graphite)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--graphite);outline-offset:3px}
+.ph{position:relative;background:#DDE1E6;color:var(--sub);font-size:12px;line-height:1.6;letter-spacing:0;overflow:hidden}
+.ph span{position:absolute;inset:10%;display:flex;align-items:center;justify-content:center;text-align:center}
+
+/* 章をつなぐ道（各章の端を通る1本の線） */
+.road{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.road path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.road .edge{stroke:var(--path-edge);stroke-width:24}
+.road .core{stroke:var(--path);stroke-width:18}
+.sec > .wrap{z-index:1}
+
+@media (max-width:767px){
+  .road .edge{stroke-width:13}.road .core{stroke-width:8}
+  .road .d{display:none}
+}
+@media (min-width:768px){.road .m,.road.m{display:none}}
+/* ヘッダー */
+.hd{position:fixed;inset:0 0 auto;z-index:20;background:var(--white);border-bottom:2px solid var(--graphite);transition:transform .35s ease}
+.hd.is-hidden{transform:translateY(-100%)}
+.hd-in{display:flex;align-items:center;justify-content:space-between;height:68px}
+.hd-logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;line-height:1;white-space:nowrap}
+.hd-nav .btn{white-space:nowrap}
+.hd-logo b{font-size:26px;font-weight:800}
+.hd-logo small{font-size:12px;color:var(--sub)}
+.hd-nav{display:flex;align-items:center;gap:28px;font-size:15px}
+.hd-nav a:not(.btn){text-decoration:none}
+.hd-nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media (max-width:767px){.hd-in{height:58px}.hd-nav a:not(.btn){display:none}.hd-logo b{font-size:22px}.hd-logo small{display:none}.hd-nav .btn{padding:0 14px;font-size:14px}}
+
+/* 01 FV */
+.fv{position:relative;min-height:100svh;padding-top:68px;overflow:hidden;background:var(--floor)}
+.fv-photo{position:absolute;inset:68px 0 0 0}
+.fv-photo .road{z-index:1}
+.fv-photo .ph,.fv-photo img{width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+.fv .road{inset:68px 0 0 0;height:calc(100% - 68px)}
+.fv-in{position:relative;z-index:2;min-height:calc(100svh - 68px);display:flex;flex-direction:column;justify-content:center;padding-top:32px;padding-bottom:48px}
+.fv-copy{max-width:min(52vw,680px)}
+@media (max-width:1023px){.fv-start{display:none}}
+.fv-h1{font-size:var(--fs-fv);line-height:1.15}
+.fv-h1 span{display:block;white-space:nowrap}
+.fv-90{display:flex;align-items:flex-end;gap:12px;margin-top:24px;line-height:.85}
+.fv-90 b{font-family:var(--ff-num);font-size:var(--fs-90);letter-spacing:-.04em;font-weight:700}
+.fv-90 span small{display:block;white-space:nowrap;font-size:.72em;font-weight:500;color:var(--sub)}
+.fv-90 span{font-size:clamp(18px,1.8vw,28px);font-weight:800;line-height:1.4;padding-bottom:.6em}
+.fv-90 span em{display:block;font-style:normal;white-space:nowrap}
+.fv-act{margin-top:32px}
+.fv-act .btn{min-height:64px;font-size:19px;padding:0 36px}
+.fv-start{position:absolute;z-index:2;left:63%;top:calc(68px + (100% - 68px) * .66);font-family:var(--ff-num);font-weight:700;font-size:14px;letter-spacing:.12em;background:var(--graphite);color:var(--white);padding:4px 10px}
+@media (max-width:767px){
+  .fv{min-height:auto;background:var(--white)}
+  .fv-in{min-height:auto;padding-top:28px;padding-bottom:0}
+  .fv-copy{max-width:none}
+  .fv-h1{font-size:clamp(34px,10vw,46px)}
+  .fv-90 b{font-size:clamp(96px,30vw,128px)}
+  .fv-act .btn{width:100%}
+  .fv-photo{position:relative;inset:auto;margin-top:28px;aspect-ratio:4/3}
+  .fv > .road{display:none}
+  .fv-start{display:none}
+}
+
+/* 02 こんな子に */
+.pn-in{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:center}
+.pn-body{grid-column:2 / span 5}
+.pn-list{list-style:none;margin-top:32px;display:grid;gap:14px}
+.pn-list li{position:relative;padding:16px 20px 16px 52px;background:var(--floor);font-size:18px;line-height:1.6}
+.pn-list li::before{content:"";position:absolute;left:20px;top:50%;width:16px;height:16px;margin-top:-8px;border:3px solid var(--graphite);border-radius:50%}
+.pn-close{margin-top:24px}
+.pn-fig{grid-column:8 / span 5;margin-right:calc(-1 * var(--bleed))}
+.pn-fig .ph,.pn-fig img{width:100%;aspect-ratio:4/3;object-fit:cover}
+@media (max-width:767px){
+  .pn-in{display:flex;flex-direction:column-reverse}
+  .pn-fig{margin:0 calc(-1 * var(--gutter)) 40px;width:calc(100% + 2 * var(--gutter))}
+}
+
+/* 03 見せ場：体験会の90分 */
+.kd{position:relative;background:var(--kd-bg)}
+.kd-stage{position:relative;padding:var(--sec) 0}
+.kd-head{max-width:720px}
+.kd-steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:48px}
+.kd-step .ph,.kd-step img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid var(--graphite)}
+.kd-step h3{margin-top:20px;font-size:clamp(24px,2.2vw,32px);line-height:1.3}
+.kd-step h3 small{white-space:nowrap;font-family:var(--ff-num);font-weight:700;font-size:.62em;margin-left:10px;color:var(--sub)}
+.kd-step p{margin-top:8px}
+.kd-map{display:none}
+.kd-vroad{display:none}
+.is-anim .kd-stage{min-height:100svh;padding:calc(68px + 3vh) 0 4vh;display:flex;flex-direction:column;justify-content:center}
+.is-anim .kd-steps{display:none}
+.is-anim .kd-stage > .wrap{width:100%}
+.is-anim .kd-map{display:block;position:relative;width:min(100%,calc(56svh * 1200 / 440));aspect-ratio:1200/440;margin:2vh auto 0}
+.is-anim .kd-map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.kd-top{z-index:3;pointer-events:none}
+.kd-map path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.kd-map .edge{stroke:var(--graphite);stroke-width:22}
+.kd-map .base{stroke:#D3D7DC;stroke-width:16}
+.kd-map .core{stroke:var(--path);stroke-width:16}
+.kd-win{position:absolute;width:21%;aspect-ratio:1;transform:translate(-50%,-50%)}
+.kd-win > .ph,.kd-win > img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:5px solid var(--graphite);background:#DDE1E6}
+.kd-win figcaption{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:12px;width:max-content;max-width:26vw;text-align:center}
+.kd-win figcaption b{display:block;font-size:clamp(20px,2vw,30px);line-height:1.3}
+.kd-win figcaption b small{font-family:var(--ff-num);font-size:.6em;margin-left:8px;color:var(--sub)}
+.kd-win figcaption span{display:block;font-size:15px;line-height:1.6;margin-top:4px}
+.kd-goal{position:absolute;right:1.5%;top:40%;transform-origin:50% 100%}
+.kd-label{position:absolute;font-family:var(--ff-num);font-weight:700;font-size:13px;letter-spacing:.12em;background:var(--graphite);color:var(--white);padding:3px 8px}
+@media (max-width:767px){
+  .kd-steps{grid-template-columns:1fr;gap:36px;position:relative;padding-left:48px}
+  .kd-vroad{display:block;position:absolute;left:0;top:0;bottom:0;width:40px;list-style:none}
+  .kd-vline,.kd-vfill{position:absolute;left:12px;top:0;bottom:0;width:14px;border:3px solid var(--graphite);border-radius:7px;background:#D3D7DC}
+  .kd-vfill{background:var(--lime);transform-origin:50% 0;transform:scaleY(0)}
+  .kd-vbot{position:absolute;left:-1px;top:0;width:40px;height:35px}
+  .kd-step .ph,.kd-step img{width:min(72vw,320px)}
+}
+
+/* 04 教室のこと */
+.st-in{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:center}
+.st-figs{grid-column:1 / span 6;margin-left:calc(-1 * var(--bleed));position:relative;padding-bottom:18%}
+.st-main .ph,.st-main img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.st-sub{position:absolute;right:-12%;bottom:0;width:44%;border:8px solid var(--white);border-radius:50%;overflow:hidden}
+.st-sub .ph,.st-sub img{width:100%;aspect-ratio:1;object-fit:cover}
+.st-body{grid-column:8 / span 5}
+.st-facts{list-style:none;margin-top:36px;display:grid;gap:24px}
+.st-facts b{display:block;font-size:20px;line-height:1.5}
+@media (max-width:767px){
+  .st-in{display:block}
+  .st-figs{margin:0 calc(-1 * var(--gutter)) 48px;padding-bottom:30%}
+  .st-sub{right:var(--gutter);width:50%}
+}
+
+/* 05 料金・日程 */
+.pr{background:var(--pr-bg)}
+.pr-in{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:center}
+.pr-left{grid-column:1 / span 5}
+.pr-big{font-family:var(--ff-num);font-weight:700;font-size:var(--fs-0);line-height:.85;letter-spacing:-.04em;white-space:nowrap}
+.pr-big::after{content:"円";font-family:var(--ff);font-weight:800;font-size:.3em;letter-spacing:0;margin-left:.1em}
+.pr-cap{margin-top:24px;font-size:var(--fs-lead);font-weight:800}
+.pr-right{grid-column:7 / span 6;background:var(--white);padding:clamp(28px,3vw,44px);box-shadow:8px 8px 0 var(--graphite);border:3px solid var(--graphite)}
+.pr-table{margin-top:20px}
+.pr-table div{display:grid;grid-template-columns:7.5em 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--graphite)}
+.pr-table div:last-child{border-bottom:0}
+.pr-table dt{font-weight:800}
+.pr-note{margin-top:20px;font-size:var(--fs-small);line-height:1.8}
+@media (max-width:1023px){
+  .pr-in{display:block}
+  .pr-right{margin-top:48px}
+}
+@media (max-width:767px){.pr-table div{grid-template-columns:1fr;gap:2px}}
+
+/* 06 CTA */
+.ct-in{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:center}
+.ct-body{grid-column:1 / span 6;position:relative}
+.ct-h2{font-size:clamp(32px,4.4vw,64px);line-height:1.25}
+.ct-act{margin-top:40px;display:flex;align-items:flex-end;gap:16px}
+.ct-act .btn{min-height:72px;font-size:20px;padding:0 40px;white-space:nowrap}
+.ct-flag{flex:none;width:56px;height:84px;transform-origin:50% 100%}
+.ct-info{margin-top:32px;display:grid;grid-template-columns:auto 1fr;gap:6px 24px;font-size:15px}
+.ct-info dt{color:var(--sub)}
+.ct-fig{grid-column:8 / span 5;margin-right:calc(-1 * var(--bleed) + 2vw)}
+.ct-fig .ph,.ct-fig img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;border:5px solid var(--graphite)}
+@media (max-width:1023px){.ct-in{display:block}.ct-fig{margin:48px 0 0 auto;width:min(80vw,440px)}}
+@media (max-width:767px){.ct-act .btn{flex:1;min-height:64px;font-size:17px;padding:0 12px;white-space:nowrap}}
+
+/* フッター */
+.ft{background:var(--graphite);color:var(--white);padding:48px 0 56px;font-size:14px}
+.ft p+p{margin-top:8px;opacity:.8;font-size:13px}
+.ft .demo-flash{outline:2px solid var(--lime);outline-offset:6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hd" id="hd">
+  <div class="wrap hd-in">
+    <a class="hd-logo" href="#top" aria-label="こどもロボット教室 マエヘ トップへ"><b>マエヘ</b><small>こどもロボット教室</small></a>
+    <nav class="hd-nav" aria-label="ページ内">
+      <a href="#kd">体験会の90分</a>
+      <a href="#st">教室のこと</a>
+      <a href="#pr">料金・日程</a>
+      <a class="btn" href="#ct">体験会に申し込む</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- 01 FV -->
+<section class="fv" id="top">
+  <div class="fv-photo">
+    <svg class="road m" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="edge" d="M62 66 C 60 86, 30 92, 14 92 S 3 95, 3 100"/><path class="core" d="M62 66 C 60 86, 30 92, 14 92 S 3 95, 3 100"/></svg>
+    <img src="images/fv-floor.jpg" width="1536" height="864" alt="教室の床の上を走るロボットと、タブレットを持って喜ぶ子どもたち">
+  </div>
+  <svg class="road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="edge" d="M61 68 C 58 88, 34 95, 16 95 S 2.5 97, 2.5 100"/><path class="core" d="M61 68 C 58 88, 34 95, 16 95 S 2.5 97, 2.5 100"/></svg>
+  <span class="fv-start" aria-hidden="true">START</span>
+  <div class="wrap fv-in">
+    <div class="fv-copy">
+      <h1 class="fv-h1"><span>つくって</span><span>プログラムして</span><span>動かす</span></h1>
+      <p class="fv-90"><b>90</b><span><em>分の無料体験会</em><small>小学3〜6年生</small></span></p>
+      <div class="fv-act"><a class="btn" href="#ct">体験会に申し込む</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 こんな子に -->
+<section class="sec pn" id="pn">
+  <svg class="road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="edge" d="M2.5 0 L2.5 100"/><path class="core" d="M2.5 0 L2.5 100"/></svg>
+  <div class="wrap pn-in">
+    <div class="pn-body">
+      <h2 class="h2">遊ぶのは得意<wbr>作るのはこれから</h2>
+      <ul class="pn-list">
+        <li>ゲームはするけれど、どう動いているかは知らない</li>
+        <li>プログラミングに興味はあるのに、家では教えられない</li>
+        <li>習いごとにする前に、本人が楽しめるか見てみたい</li>
+      </ul>
+      <p class="pn-close">体験会では、組み立てから走らせるところまでを、90分で1回やりきります。</p>
+    </div>
+    <figure class="pn-fig">
+      <img src="images/pn-sofa.jpg" width="1365" height="1024" alt="ソファで携帯ゲーム機を持つ小学生と、のぞきこむお父さん" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<!-- 03 見せ場：体験会の90分 -->
+<section class="kd" id="kd">
+  <div class="kd-stage" id="kdStage">
+    <div class="wrap">
+      <div class="kd-head">
+        <h2 class="h2">体験会の90分</h2>
+        <p class="lead">ロボットを1台つくって、ゴールまで走らせます。保護者の方も、となりで見ていられます。</p>
+      </div>
+      <ol class="kd-steps" id="kdSteps"><li class="kd-vroad" aria-hidden="true"><i class="kd-vline"></i><i class="kd-vfill" id="kdVfill"></i><svg class="kd-vbot" id="kdVbot" viewBox="-30 -24 60 52"><rect x="-22" y="-16" width="44" height="32" rx="6" fill="#FFFFFF" stroke="#22252B" stroke-width="4"/><circle cx="-12" cy="18" r="7" fill="#22252B"/><circle cx="12" cy="18" r="7" fill="#22252B"/><circle cx="-7" cy="-2" r="3.5" fill="#22252B"/><circle cx="7" cy="-2" r="3.5" fill="#22252B"/></svg></li>
+        <li class="kd-step">
+          <img src="images/kd-build.jpg" width="1024" height="1024" alt="ロボットの部品を組み立てる男の子" loading="lazy">
+          <h3>つくる<small>30分</small></h3>
+          <p>部品を組み立てて、車輪とセンサーを付けます。</p>
+        </li>
+        <li class="kd-step">
+          <img src="images/kd-code.jpg" width="1024" height="1024" alt="タブレットでブロックを並べてプログラムする女の子" loading="lazy">
+          <h3>プログラムする<small>40分</small></h3>
+          <p>「まえへ」「みぎへ」のブロックを並べて、走る道すじを決めます。</p>
+        </li>
+        <li class="kd-step">
+          <img src="images/kd-run.jpg" width="1024" height="1024" alt="ゴールに着いたロボットを見て喜ぶ子どもたち" loading="lazy">
+          <h3>走らせる<small>20分</small></h3>
+          <p>床のコースで走らせて、ゴールに着くまで直します。</p>
+        </li>
+      </ol>
+      <div class="kd-map" id="kdMap" aria-hidden="true">
+        <svg viewBox="0 0 1200 440">
+          <path class="edge" id="kdEdge" d="M30 300 C 140 300, 180 300, 250 300 S 420 120, 600 120 S 820 300, 950 300 S 1120 200, 1150 200"/>
+          <path class="base" d="M30 300 C 140 300, 180 300, 250 300 S 420 120, 600 120 S 820 300, 950 300 S 1120 200, 1150 200"/>
+          <path class="core" id="kdPath" d="M30 300 C 140 300, 180 300, 250 300 S 420 120, 600 120 S 820 300, 950 300 S 1120 200, 1150 200"/>
+        </svg>
+        <svg class="kd-top" viewBox="0 0 1200 440"><g id="kdBot"><rect x="-22" y="-16" width="44" height="32" rx="6" fill="#FFFFFF" stroke="#22252B" stroke-width="4"/><circle cx="-12" cy="18" r="7" fill="#22252B"/><circle cx="12" cy="18" r="7" fill="#22252B"/><circle cx="-7" cy="-2" r="3.5" fill="#22252B"/><circle cx="7" cy="-2" r="3.5" fill="#22252B"/></g>
+          <g class="kd-goal-svg" id="kdGoal" transform="translate(1150 200)"><line x1="0" y1="0" x2="0" y2="-80" stroke="#22252B" stroke-width="5"/><path d="M0 -80 L46 -66 L0 -52 Z" fill="#B6F01E" stroke="#22252B" stroke-width="4"/></g></svg>
+        <span class="kd-label" style="left:1%;top:76%">START</span>
+        <span class="kd-label" style="right:0;top:52%">GOAL</span>
+        <figure class="kd-win" style="left:20.8%;top:68.2%"><div class="kd-pic" data-i="0"></div><figcaption><b>つくる<small>30分</small></b><span>部品を組み立てて、車輪とセンサーを付けます。</span></figcaption></figure>
+        <figure class="kd-win" style="left:50%;top:27.3%"><div class="kd-pic" data-i="1"></div><figcaption><b>プログラムする<small>40分</small></b><span>「まえへ」「みぎへ」のブロックを並べます。</span></figcaption></figure>
+        <figure class="kd-win" style="left:79.2%;top:68.2%"><div class="kd-pic" data-i="2"></div><figcaption><b>走らせる<small>20分</small></b><span>ゴールに着くまで、走らせて直します。</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 教室のこと -->
+<section class="sec st" id="st">
+  <svg class="road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="edge" d="M97.5 0 L97.5 100"/><path class="core" d="M97.5 0 L97.5 100"/></svg>
+  <div class="wrap st-in">
+    <div class="st-figs">
+      <div class="st-main"><img src="images/st-room.jpg" width="1365" height="1024" alt="6人の子どもがロボットを作る明るい教室" loading="lazy"></div>
+      <div class="st-sub"><img src="images/st-help.jpg" width="1024" height="1024" alt="講師が子どもの手元を指さして教える寄り" loading="lazy"></div>
+    </div>
+    <div class="st-body">
+      <h2 class="h2">1クラス6人まで<wbr>手が届く人数で</h2>
+      <p class="lead">つまずいたところで、すぐに講師が横に来られる人数にしています。</p>
+      <ul class="st-facts">
+        <li><b>月2回・1回90分</b>第2・第4土曜の、午前か午後を選べます。</li>
+        <li><b>道具は教室にあります</b>ロボットもタブレットも、教室のものを使います。</li>
+        <li><b>小学3年生から6年生まで</b>はじめての子は、体験会と同じロボットから始めます。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 05 料金・日程 -->
+<section class="sec pr" id="pr">
+  <div class="wrap pr-in">
+    <div class="pr-left">
+      <p class="pr-big" aria-label="0円">0</p>
+      <p class="pr-cap">体験会は無料です。<br>ロボットも、教室で用意します。</p>
+    </div>
+    <div class="pr-right">
+      <h2 class="h2">料金と日程</h2>
+      <dl class="pr-table">
+        <div><dt>体験会</dt><dd>毎月第2・第4土曜 10:00／14:00（各90分・定員6人）</dd></div>
+        <div><dt>月謝</dt><dd>9,900円（税込・月2回）</dd></div>
+        <div><dt>入会金</dt><dd>なし</dd></div>
+        <div><dt>場所</dt><dd>〇〇駅 徒歩3分</dd></div>
+      </dl>
+      <p class="pr-note">※料金と日程は架空のサンプルです。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 CTA -->
+<section class="sec ct" id="ct">
+  <svg class="road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="edge d" d="M97.5 0 C 97.5 7, 80 7, 50 7 S 2.5 7, 2.5 22 L 2.5 72"/><path class="core d" id="ctPath" d="M97.5 0 C 97.5 7, 80 7, 50 7 S 2.5 7, 2.5 22 L 2.5 72"/><path class="edge m" d="M3 0 L3 62"/><path class="core m" d="M3 0 L3 62"/></svg>
+  <div class="wrap ct-in">
+    <div class="ct-body">
+      <h2 class="ct-h2">はじめてのゴールを<wbr>見に来てください</h2>
+      <p class="lead">保護者の方も、となりで見ていられます。持ち物はありません。</p>
+      <div class="ct-act">
+        <a class="btn" href="#ct" data-demo>体験会に申し込む</a>
+        <svg class="ct-flag" id="ctFlag" viewBox="0 0 56 84" aria-hidden="true"><line x1="6" y1="84" x2="6" y2="4" stroke="#22252B" stroke-width="5"/><path d="M6 4 L52 18 L6 32 Z" fill="#B6F01E" stroke="#22252B" stroke-width="4" stroke-linejoin="round"/></svg>
+      </div>
+      <dl class="ct-info">
+        <dt>体験会</dt><dd>毎月第2・第4土曜 10:00／14:00</dd>
+        <dt>場所</dt><dd>〇〇駅 徒歩3分</dd>
+      </dl>
+    </div>
+    <figure class="ct-fig"><img src="images/ct-goal.jpg" width="1024" height="1024" alt="ゴールしたロボットを持ってハイタッチする子どもと講師" loading="lazy"></figure>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <p id="demoNote">このページはポートフォリオ用の制作サンプルです。申し込みの受付はしていません。</p>
+    <p>© こどもロボット教室 マエヘ（架空）／教室・人物・料金・日程はすべて架空です。写真はAIで生成したイメージです。</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/MotionPathPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hd=document.getElementById('hd'),lastY=0;
+  window.addEventListener('scroll',function(){var y=window.scrollY;if(y>lastY+4&&y>120)hd.classList.add('is-hidden');else if(y<lastY-4)hd.classList.remove('is-hidden');lastY=y},{passive:true});
+  var note=document.getElementById('demoNote');
+  document.querySelectorAll('[data-demo]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();note.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});note.classList.add('demo-flash');setTimeout(function(){note.classList.remove('demo-flash')},1600)})});
+
+  /* 見せ場の窓に、静止版の写真を流用する */
+  var srcs=[].slice.call(document.querySelectorAll('.kd-step')).map(function(s){return s.querySelector('img,.ph')});
+  document.querySelectorAll('.kd-pic').forEach(function(slot){var m=srcs[+slot.dataset.i].cloneNode(true);m.removeAttribute('role');m.removeAttribute('aria-label');m.removeAttribute('loading');slot.replaceWith(m)});
+
+  if(typeof gsap==='undefined'||reduce)return;
+  gsap.registerPlugin(ScrollTrigger,MotionPathPlugin);
+  var mm=gsap.matchMedia();
+
+  if(typeof Lenis!=='undefined'){
+    var lenis=new Lenis({lerp:.12});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){lenis.raf(t*1000)});
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]:not([data-demo])').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');if(id.length>1&&document.querySelector(id)){e.preventDefault();lenis.scrollTo(id,{offset:id==='#kd'?0:-68})}})});
+  }
+
+  /* 道を描く：線の形は崩さず、clip-path で描き出す */
+  gsap.timeline({defaults:{ease:'power3.out',duration:.8}})
+    .from('.fv-h1 span',{yPercent:40,opacity:0,stagger:.08})
+    .from('.fv-90',{y:30,opacity:0},'<.25')
+    .from('.fv-act',{y:16,opacity:0},'<.2')
+    .fromTo('.fv .road',{clipPath:'inset(0% 0% 0% 100%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:1.4,ease:'power2.inOut'},'<')
+    .from('.fv-start',{scale:0,opacity:0,duration:.5,ease:'back.out(2)'},'<');
+  ['.pn','.st','.ct'].forEach(function(sel){
+    gsap.fromTo(sel+' .road',{clipPath:'inset(0% 0% 100% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:1.2,ease:'power2.inOut',scrollTrigger:{trigger:sel,start:'top 75%',toggleActions:'play none none reverse'}});
+  });
+  gsap.from('#ctFlag',{scaleY:0,duration:.8,ease:'back.out(2)',scrollTrigger:{trigger:'.ct-act',start:'top 80%',toggleActions:'play none none reverse'}});
+  gsap.utils.toArray('.pn-list li,.st-facts li,.pr-table div').forEach(function(el){
+    gsap.from(el,{y:20,opacity:0,duration:.6,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%',toggleActions:'play none none reverse'}});
+  });
+
+  /* 03 見せ場（スマホ）：縦の道をロボットが下り、写真が順に開く */
+  mm.add('(max-width: 767px)',function(){
+    var list=document.getElementById('kdSteps'),fill=document.getElementById('kdVfill'),vbot=document.getElementById('kdVbot');
+    var steps=[].slice.call(list.querySelectorAll('.kd-step'));
+    var pics=steps.map(function(s){return s.querySelector('img,.ph')});
+    gsap.set(pics,{scale:.82,opacity:.35});
+    function go(i){
+      var y=steps[i].offsetTop+steps[i].offsetHeight*.35, h=list.offsetHeight;
+      gsap.to(vbot,{y:y-18,duration:1.2,ease:'power2.inOut',overwrite:true});
+      gsap.to(fill,{scaleY:Math.min(1,y/h),duration:1.2,ease:'power2.inOut',overwrite:true});
+      pics.forEach(function(p,k){gsap.to(p,{scale:k===i?1:.82,opacity:k<=i?1:.35,duration:.8,ease:'power2.out',overwrite:true})});
+    }
+    var sts=steps.map(function(s,i){return ScrollTrigger.create({trigger:s,start:'top 60%',onEnter:function(){go(i)},onEnterBack:function(){go(i)}})});
+    return function(){sts.forEach(function(t){t.kill()});gsap.set(pics,{clearProps:'all'});gsap.set([fill,vbot],{clearProps:'all'})};
+  });
+
+  /* 03 見せ場：ロボットが道を進み、窓が順に大きくなる（PC・タブレットだけ固定） */
+  mm.add('(min-width: 768px)',function(){
+    document.documentElement.classList.add('is-anim');
+    var path=document.getElementById('kdPath'),bot=document.getElementById('kdBot'),goal=document.getElementById('kdGoal');
+    var wins=[].slice.call(document.querySelectorAll('.kd-win'));
+    var total=path.getTotalLength();
+    /* 3つの窓の位置に一番近い道の長さを探す */
+    var stops=[[100,300],[455,195],[805,245]].map(function(pt){var best=0,bd=1e9;for(var l=0;l<=total;l+=4){var q=path.getPointAtLength(l),d=(q.x-pt[0])*(q.x-pt[0])+(q.y-pt[1])*(q.y-pt[1]);if(d<bd){bd=d;best=l}}return best/total});
+    stops.push(1);
+    path.style.strokeDasharray=total;
+    var cur=0,state={p:stops[0]};
+    function place(p){var q=path.getPointAtLength(p*total);gsap.set(bot,{x:q.x,y:q.y-26});path.style.strokeDashoffset=total*(1-p)}
+    function show(b,dur){
+      var target=b===2?1:stops[b];
+      wins.forEach(function(w,i){gsap.to(w,{scale:i===b?1:.72,opacity:i<=b?1:.45,duration:dur||0.001,ease:'power2.inOut',overwrite:true})});
+      gsap.to(goal,{scaleY:b===2?1:0,transformOrigin:'50% 100%',duration:dur?.6:.001,delay:dur&&b===2?dur*.8:0,ease:'back.out(2)',overwrite:true});
+      gsap.to(state,{p:b===2?stops[2]:target,duration:dur||0.001,ease:'power2.inOut',overwrite:true,onUpdate:function(){place(state.p)},onComplete:function(){if(b===2)gsap.to(state,{p:1,duration:.8,ease:'power1.inOut',onUpdate:function(){place(state.p)}})}});
+    }
+    place(stops[0]);show(0,0);
+    var st=ScrollTrigger.create({
+      trigger:'#kd',start:'top top',end:'+=200%',pin:'#kdStage',pinSpacing:true,anticipatePin:1,
+      onUpdate:function(self){var p=self.progress,b=p<.33?0:p<.66?1:2;if(b!==cur){cur=b;show(b,1.2)}}
+    });
+    return function(){document.documentElement.classList.remove('is-anim');st.kill()};
+  });
+})();
+</script>
+</body>
+</html>

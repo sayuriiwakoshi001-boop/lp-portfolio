@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TASU+MIRU LPポートフォリオ</title>
+<meta name="description" content="TASU+MIRU が制作したランディングページの作品集。画像で魅せるLPと動くLPを、業種別にご覧いただけます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* 作品が主役の静かな台紙：白地・濃紺の文字・細い罫線。タブで作り方を、チップで業種を切り替える */
+:root{
+  --bg:#FFFFFF; --ink:#1F2A3A; --sub:#5E6672; --line:#D9DCE1; --tint:#F2F3F5; --accent:#C8553D;
+  --ff-head:"Shippori Mincho","Hiragino Mincho ProN",serif;
+  --ff-body:"Noto Sans JP","Hiragino Sans",system-ui,sans-serif;
+  --ff-en:"Inter","Noto Sans JP",sans-serif;
+  --max:1240px; --gut:clamp(20px,4vw,56px);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ff-body);font-size:15px;line-height:1.8;letter-spacing:.04em}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
+
+.hd{border-bottom:1px solid var(--line)}
+.hd-in{display:flex;justify-content:space-between;align-items:center;height:64px}
+.hd-brand{font-family:var(--ff-en);font-weight:500;font-size:15px;letter-spacing:.06em;text-decoration:none}
+.hd-note{font-size:12px;color:var(--sub)}
+
+.intro{padding-block:clamp(56px,9vw,112px) clamp(40px,6vw,72px)}
+.intro-en{font-family:var(--ff-en);font-weight:300;font-size:clamp(48px,9vw,128px);line-height:.95;letter-spacing:-.03em;margin:0}
+.intro-h1{margin:28px 0 0;font-family:var(--ff-head);font-weight:500;font-size:clamp(22px,2.4vw,32px);line-height:1.5;letter-spacing:.06em;text-wrap:balance}
+.intro-p{margin:16px 0 0;max-width:36em;color:var(--sub);word-break:auto-phrase}
+
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-top:8px}
+.tab{appearance:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:18px 28px 16px 0;margin-right:28px;cursor:pointer;text-align:left;color:var(--sub);font:inherit}
+.tab b{display:block;font-family:var(--ff-head);font-weight:500;font-size:clamp(18px,1.8vw,22px);letter-spacing:.06em;color:inherit}
+.tab small{font-family:var(--ff-en);font-size:11px;letter-spacing:.14em}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.tab:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.tab-lead{margin:20px 0 0;color:var(--sub);font-size:14px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chip{appearance:none;font:inherit;font-size:13px;padding:6px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:0}
+.chip span{font-family:var(--ff-en);color:var(--sub);margin-left:6px}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip[aria-pressed="true"] span{color:var(--bg)}
+.chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+.grid{display:grid;gap:48px 32px;margin-top:40px;padding-bottom:clamp(72px,10vw,128px)}
+.grid--comp{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.grid--motion{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+.work{min-width:0}
+.work a{text-decoration:none;display:block}
+.work-th{position:relative;overflow:hidden;background:var(--tint);border:1px solid var(--line)}
+.work-th img{width:100%;transition:transform .5s ease}
+.work a:hover .work-th img{transform:scale(1.03)}
+.work a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.work-meta{margin-top:14px;display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--sub)}
+.work-name{margin:6px 0 0;font-family:var(--ff-head);font-weight:500;font-size:18px;line-height:1.5;letter-spacing:.04em}
+.work-desc{margin:6px 0 0;font-size:13px;line-height:1.75;color:var(--sub);word-break:auto-phrase}
+.work-open{display:inline-block;margin-top:10px;font-size:13px;border-bottom:1px solid var(--ink);line-height:1.6}
+.empty{color:var(--sub);padding:40px 0}
+
+.ft{border-top:1px solid var(--line);padding-block:32px;font-size:12px;color:var(--sub);line-height:1.8}
+@media (max-width:600px){
+  .tab{padding-right:0;margin-right:24px}
+  .grid--comp{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 16px}
+  .grid--motion{grid-template-columns:minmax(0,1fr)}
+  .work-name{font-size:16px}
+  .hd-note{display:none}
+}
+@media (prefers-reduced-motion:reduce){.work-th img{transition:none}}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="hd-brand" href="#comp">TASU+MIRU</a>
+    <span class="hd-note">ホームページ・LP制作</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <p class="intro-en" aria-hidden="true">LP Works</p>
+    <h1 class="intro-h1">ランディングページの作品集</h1>
+    <p class="intro-p">業種ごとに、画像で魅せるLPと、スクロールに合わせて動くLPをつくっています。掲載している作品は、自社サイトを除いてすべて架空の会社・お店のサンプルです。</p>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="LPの種類">
+    <button class="tab" role="tab" id="tab-comp" aria-controls="panel" data-kind="comp"><b>画像で魅せるLP</b><small>IMAGE LP</small></button>
+    <button class="tab" role="tab" id="tab-motion" aria-controls="panel" data-kind="motion"><b>動くLP</b><small>MOTION LP</small></button>
+  </div>
+  <p class="tab-lead" id="tabLead"></p>
+  <div class="chips" id="chips" role="group" aria-label="業種で絞り込む"></div>
+  <div id="panel" role="tabpanel"><div class="grid" id="grid"></div></div>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <p>© TASU+MIRU　掲載作品の会社名・人物・価格・声は、自社サイトを除きすべて架空です。写真はAIで生成したイメージです。</p>
+  </div>
+</footer>
+
+<script>
+var THEMES=[
+  {id:'food',label:'飲食・食品'},
+  {id:'home',label:'住まい・暮らし'},
+  {id:'beauty',label:'美容・サロン'},
+  {id:'care',label:'医療・福祉'},
+  {id:'school',label:'教室・スクール'},
+  {id:'creative',label:'制作・ビジネス支援'}
+];
+var LEAD={
+  comp:'1枚ずつ作り込んだ画像を縦に並べる販売・申込ページ。Brain・note・講座やお店の予約ページに向いています。',
+  motion:'HTMLで組み、スクロールに合わせて主役が形を変えるページ。スマホでは組み直して表示します。'
+};
+var WORKS=[
+  {kind:'comp',theme:'food',name:'御菓子司 月白',desc:'季節の上生菓子の取り寄せページ（架空）',href:'lp-comp/food/wagashi/index.html',th:'thumbs/lp-comp-food-wagashi.jpg'},
+  {kind:'comp',theme:'food',name:'Farm & Kitchen ソラノオカ',desc:'海を見下ろす農園レストランの予約ページ（架空）',href:'lp-comp/food/hillcafe/index.html',th:'thumbs/lp-comp-food-hillcafe.jpg'},
+  {kind:'comp',theme:'home',name:'実家リフォームの無料相談',desc:'住み慣れた実家を直したい家族向けの相談ページ（架空の工務店）',href:'lp-comp/home/jikka-reform/index.html',th:'thumbs/lp-comp-home-jikka-reform.jpg'},
+  {kind:'comp',theme:'home',name:'TSUGU 靴と鞄のリペア工房',desc:'写真を送って無料で見積もるリペアのページ（架空）',href:'lp-comp/home/repair/index.html',th:'thumbs/lp-comp-home-repair.jpg'},
+  {kind:'comp',theme:'home',name:'そらのま工務店',desc:'外には閉じて、中庭に開く。「中庭のある家」の完成見学会の予約ページ（架空）',href:'lp-comp/home/courtyard/index.html',th:'thumbs/lp-comp-home-courtyard.jpg'},
+  {kind:'comp',theme:'beauty',name:'凪 nagi',desc:'くせ毛と髪質改善の美容室の初回予約ページ（架空）',href:'lp-comp/beauty/nagi/index.html',th:'thumbs/lp-comp-beauty-nagi.jpg'},
+  {kind:'comp',theme:'care',name:'いえじ',desc:'「家で暮らしたい」をかなえる訪問看護ステーションの、家族向け相談ページ（架空）',href:'lp-comp/care/ieji/index.html',th:'thumbs/lp-comp-care-ieji.jpg'},
+  {kind:'comp',theme:'school',name:'一筆舎',desc:'最初の課題は自分の名前。筆で書いた字に朱の添削が返ってくる、大人の書道オンライン講座の申込ページ（架空）',href:'lp-comp/school/ippitsu/index.html',th:'thumbs/lp-comp-school-ippitsu.jpg'},
+  {kind:'comp',theme:'creative',name:'VIDEO STUDIO',desc:'企画から撮影・編集まで任せられる動画制作の相談ページ（サンプル）',href:'lp-comp/creative/video-studio/index.html',th:'thumbs/lp-comp-creative-video-studio.jpg'},
+  {kind:'comp',theme:'creative',name:'TASU+MIRU',desc:'ホームページ・LP制作と業務の仕組みづくりの自社サイト',href:'lp-comp/creative/tasumiru-hp/index.html',th:'thumbs/lp-comp-creative-tasumiru-hp.jpg'},
+  {kind:'motion',theme:'beauty',name:'nobi',desc:'マシンの台がすべるように、体験レッスンの50分が横に流れていくマシンピラティスの体験予約LP（架空）',href:'lp-motion/beauty/nobi/index.html',th:'thumbs/lp-motion-beauty-nobi.jpg'},
+  {kind:'motion',theme:'care',name:'こども歯科 あーん',desc:'診療ライトの光の円が窓になり、歯医者が苦手な子の「なかよくなる日」を4つの場面で見せる小児歯科の初診予約LP（架空）',href:'lp-motion/care/aan/index.html',th:'thumbs/lp-motion-care-aan.jpg'},
+  {kind:'motion',theme:'school',name:'こどもロボット教室 マエヘ',desc:'ライムの道がページをつないで走り、ロボットが「つくる・プログラムする・走らせる」を順に進む、体験会の申込LP（架空）',href:'lp-motion/school/maehe/index.html',th:'thumbs/lp-motion-school-maehe.jpg'},
+  {kind:'motion',theme:'home',name:'リノベーション工房 ほどく',desc:'3LDKの壁が上がって消え、LDK・洗面の隣のWIC・横長の土間に組み直されていく、中古マンションのリノベ相談LP（架空）',href:'lp-motion/home/hodoku/index.html',th:'thumbs/lp-motion-home-hodoku.jpg'},
+  {kind:'motion',theme:'creative',name:'VIDEO STUDIO',desc:'カメラのファインダーが開き、企画・撮影・編集の順に映像に色が入っていく動画制作のLP（サンプル）',href:'lp-motion/creative/video-studio/index.html',th:'thumbs/lp-motion-creative-video-studio.jpg'}
+];
+(function(){
+  var kind='comp',theme='all';
+  var grid=document.getElementById('grid'),chips=document.getElementById('chips'),lead=document.getElementById('tabLead');
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function label(id){for(var i=0;i<THEMES.length;i++)if(THEMES[i].id===id)return THEMES[i].label;return ''}
+  function render(){
+    tabs.forEach(function(t){var on=t.dataset.kind===kind;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
+    document.getElementById('panel').setAttribute('aria-labelledby','tab-'+kind);
+    lead.textContent=LEAD[kind];
+    var list=WORKS.filter(function(w){return w.kind===kind});
+    var used=THEMES.filter(function(t){return list.some(function(w){return w.theme===t.id})});
+    if(theme!=='all'&&!used.some(function(t){return t.id===theme}))theme='all';
+    var h='<button class="chip" type="button" data-theme="all" aria-pressed="'+(theme==='all')+'">すべて<span>'+list.length+'</span></button>';
+    used.forEach(function(t){var n=list.filter(function(w){return w.theme===t.id}).length;h+='<button class="chip" type="button" data-theme="'+t.id+'" aria-pressed="'+(theme===t.id)+'">'+t.label+'<span>'+n+'</span></button>'});
+    chips.innerHTML=h;
+    var shown=list.filter(function(w){return theme==='all'||w.theme===theme});
+    grid.className='grid grid--'+kind;
+    grid.innerHTML=shown.length?shown.map(function(w){
+      var wh=kind==='comp'?'width="600" height="800"':'width="960" height="600"';
+      return '<article class="work"><a href="'+esc(w.href)+'" target="_blank" rel="noopener">'+
+        '<div class="work-th"><img src="'+esc(w.th)+'" '+wh+' alt="'+esc(w.name)+'のファーストビュー" loading="lazy"></div>'+
+        '<p class="work-meta"><span>'+esc(label(w.theme))+'</span></p>'+
+        '<h2 class="work-name">'+esc(w.name)+'</h2>'+
+        '<p class="work-desc">'+esc(w.desc)+'</p>'+
+        '<span class="work-open">ページを見る</span></a></article>';
+    }).join(''):'<p class="empty">この業種の作品は準備中です。</p>';
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){kind=t.dataset.kind;theme='all';location.hash=kind;render()})});
+  document.querySelector('.tabs').addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var i=tabs.findIndex(function(t){return t.dataset.kind===kind});var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.click();n.focus()}});
+  chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;theme=b.dataset.theme;render()});
+  function fromHash(){var h=location.hash.replace('#','');if(h==='comp'||h==='motion')kind=h;render()}
+  window.addEventListener('hashchange',fromHash);
+  fromHash();
+})();
+</script>
+</body>
+</html>

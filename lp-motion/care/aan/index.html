@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>こども歯科 あーん｜こどもの「はじめてのはいしゃさん」（制作サンプル）</title>
+<meta name="description" content="歯医者が苦手な子のための、こども歯科「あーん」の初診予約ページ。はじめは無理に治療せず、椅子に座る・ライトを見る・鏡で見る「なかよくなる日」から始めます。※ポートフォリオ用の架空のサイトです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* 生の色 */
+  --white:#FFFFFF;--indigo:#1F2A6B;--sky:#3CB8FA;--lemon:#FFE500;--slate:#5A6290;
+  /* 役割の色 */
+  --bg:var(--white);--text:var(--indigo);--sub:var(--slate);--surface:var(--sky);--hero:var(--lemon);--btn:var(--lemon);--btn-text:var(--indigo);
+  /* 文字 */
+  --ff:"Zen Maru Gothic",system-ui,sans-serif;--ff-num:"Quicksand","Zen Maru Gothic",sans-serif;
+  --fs-fv:clamp(44px,6.4vw,104px);--fs-h2:clamp(28px,3.4vw,48px);--fs-kd:clamp(36px,4.6vw,72px);--fs-big:clamp(96px,14vw,220px);
+  --fs-lead:clamp(18px,1.4vw,20px);--fs-body:16px;--fs-small:13px;
+  /* 余白・枠 */
+  --max:1440px;--gutter:clamp(20px,4vw,64px);--sec:clamp(88px,11vw,160px);
+  --bleed:calc(var(--gutter) + max(0px,(100vw - var(--max))/2));
+  --t-fast:.2s;--t-in:.8s;--t-sw:1.2s;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+body{background:var(--bg);color:var(--text);font-family:var(--ff);font-size:var(--fs-body);line-height:1.9;letter-spacing:.05em;font-weight:500;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+h1,h2,h3{font-weight:700;letter-spacing:.01em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+p,li,dd{word-break:auto-phrase;text-wrap:pretty}
+.sec{padding:var(--sec) 0}
+.h2{font-size:var(--fs-h2);line-height:1.35}
+.lead{font-size:var(--fs-lead);line-height:1.9;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;border-radius:8px;background:var(--btn);color:var(--btn-text);font-weight:700;font-size:18px;letter-spacing:.06em;text-decoration:none;transition:transform var(--t-fast),box-shadow var(--t-fast)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--indigo)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
+
+/* プレースホルダー */
+.ph{position:relative;background:#DDEFFA;color:var(--slate);font-size:12px;line-height:1.6;letter-spacing:0;overflow:hidden}
+.ph span{position:absolute;inset:12%;display:flex;align-items:center;justify-content:center;text-align:center}
+
+/* ヘッダー */
+.hd{position:fixed;inset:0 0 auto;z-index:20;background:var(--white);transition:transform .35s ease}
+.hd.is-hidden{transform:translateY(-100%)}
+.hd-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+.hd-logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;line-height:1}
+.hd-logo b{font-size:28px;font-weight:700;letter-spacing:.02em}
+.hd-logo small{font-size:13px;color:var(--sub)}
+.hd-nav{display:flex;align-items:center;gap:28px;font-size:15px}
+.hd-nav a:not(.btn){text-decoration:none}
+.hd-nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media (max-width:767px){.hd-in{height:60px}.hd-nav a:not(.btn){display:none}.hd-logo b{font-size:24px}.hd-logo small{font-size:12px}}
+
+/* 01 FV */
+.fv{position:relative;min-height:100svh;padding-top:72px;overflow:hidden}
+.fv-in{position:relative;min-height:calc(100svh - 72px);display:grid;grid-template-columns:repeat(12,1fr);align-items:center}
+.fv-copy{grid-column:1 / span 6;position:relative;z-index:3;padding:40px 0}
+.fv-h1{font-size:var(--fs-fv);line-height:1.22;letter-spacing:-.02em}
+.fv-h1 span{display:block}
+@media (min-width:768px){.fv-h1 span:nth-child(2){margin-left:-.5em}}
+.fv-h1 em{font-style:normal;display:inline-block;white-space:nowrap;background:linear-gradient(transparent 62%,var(--lemon) 62%)}
+.fv-sub{word-break:keep-all;margin-top:28px;font-size:var(--fs-lead);color:var(--sub)}
+.fv-act{margin-top:36px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.fv-act .btn{min-height:64px;font-size:19px;padding:0 36px}
+.fv-vis{position:absolute;right:calc(-1 * var(--bleed) + 2vw);top:50%;width:min(80svh,56vw);aspect-ratio:1;transform:translateY(-46%)}
+.fv-glow{position:absolute;inset:-14% -22% 22% 30%;border-radius:50%;background:var(--hero)}
+.fv-photo{position:absolute;inset:0;border-radius:50%;overflow:hidden;clip-path:circle(50% at 50% 50%)}
+.fv-photo .ph,.fv-photo img{width:100%;height:100%;object-fit:cover}
+@media (max-width:767px){
+  .fv-in{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
+  .fv-copy{padding:24px 0 0}
+  .fv-h1{font-size:clamp(38px,11vw,52px)}
+  .fv-sub{margin-top:16px;font-size:16px}
+  .fv-act{margin-top:20px}
+  .fv-act .btn{width:100%}
+  .fv-vis{position:relative;right:auto;top:auto;transform:none;width:84vw;margin:-8px 0 0 auto;margin-right:calc(-1 * var(--gutter) + 4vw)}
+  .fv-glow{inset:18% -26% -12% 34%}
+}
+@media (min-width:768px) and (max-width:1023px){.fv-vis{width:min(64svh,46vw)}}
+
+/* 02 こんな子に */
+.pn-in{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:center}
+.pn-fig{grid-column:1 / span 6;margin-left:calc(-1 * var(--bleed));position:relative}
+.pn-fig .ph,.pn-fig img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pn-dot{position:absolute;right:-56px;bottom:-56px;width:clamp(140px,14vw,200px);aspect-ratio:1;border-radius:50%;background:var(--hero);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:clamp(15px,1.3vw,18px);line-height:1.5;z-index:2}
+.pn-body{grid-column:8 / span 5}
+.pn-list{list-style:none;margin-top:36px;border-top:1px solid var(--indigo)}
+.pn-list li{padding:18px 0;border-bottom:1px solid var(--indigo);font-size:18px;line-height:1.7}
+.pn-close{margin-top:28px}
+@media (max-width:767px){
+  .pn-in{display:block}
+  .pn-fig{margin:0 calc(-1 * var(--gutter)) 0}
+  .pn-dot{right:var(--gutter);bottom:-52px;width:144px;font-size:13px}
+  .pn-body{margin-top:80px}
+}
+
+/* 03 見せ場：なかよくなる日 */
+.kd{background:var(--surface)}
+.kd-stage{position:relative;padding:var(--sec) 0}
+.kd-head{max-width:640px}
+.kd-head .lead{margin-top:16px}
+.kd-steps{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:56px 40px;margin-top:56px}
+.kd-step{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center}
+.kd-step .ph,.kd-step img{width:200px;aspect-ratio:1;border-radius:50%;object-fit:cover}
+.kd-name{font-size:clamp(26px,2.4vw,34px);line-height:1.3}
+.is-anim .kd-name{white-space:nowrap}
+@media (max-width:1023px){.kd-steps{grid-template-columns:1fr}.fv-copy{grid-column:1 / span 7}}
+.kd-name small{display:block;font-family:var(--ff-num);font-size:15px;font-weight:700;letter-spacing:.08em;margin-bottom:6px}
+.kd-text{margin-top:8px}
+.kd-ring,.kd-win,.kd-dots{display:none}
+/* 動く時：円の窓を中心に、場面を入れ替える */
+.is-anim .kd-stage{min-height:100svh;padding:calc(72px + 4vh) 0 6vh;display:flex;align-items:center}
+.is-anim .kd-in{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:center;width:100%}
+.is-anim .kd-left{grid-column:1 / span 5;position:relative;z-index:2}
+.is-anim .kd-steps{display:block;position:relative;margin-top:40px;min-height:12em}
+.is-anim .kd-step{display:block;position:absolute;inset:0 0 auto}
+.is-anim .kd-step .ph,.is-anim .kd-step img{display:none}
+.is-anim .kd-name{font-size:var(--fs-kd);line-height:1.2}
+.is-anim .kd-name small{font-size:17px;margin-bottom:12px}
+.is-anim .kd-text{font-size:var(--fs-lead);margin-top:16px;max-width:26em}
+.is-anim .kd-dots{display:flex;gap:12px;margin-top:24px;list-style:none}
+.is-anim .kd-dots li{width:14px;height:14px;border-radius:50%;border:2px solid var(--indigo)}
+.is-anim .kd-dots li.on{background:var(--indigo)}
+.is-anim .kd-fig{grid-column:6 / span 7;position:relative;justify-self:end;width:min(78svh,52vw);aspect-ratio:1}
+.is-anim .kd-ring{display:block;position:absolute;inset:-8%;width:116%;height:116%;transform:rotate(-90deg);overflow:visible}
+.is-anim .kd-ring circle{fill:none;stroke-width:5}
+.is-anim .kd-ring .bg{stroke:rgba(255,255,255,.5)}
+.is-anim .kd-ring .fg{stroke:var(--hero);stroke-linecap:round}
+.is-anim .kd-win{display:block;position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#DDEFFA}
+.is-anim .kd-win > *{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (max-width:767px){
+  .kd-steps{grid-template-columns:1fr;gap:40px}
+  .kd-step{grid-template-columns:1fr;gap:16px}
+  .kd-step .ph,.kd-step img{width:86vw;max-width:420px}
+  .is-anim .kd-stage{padding:calc(60px + 3vh) 0 4vh;align-items:flex-start}
+  .is-anim .kd-in{display:flex;flex-direction:column-reverse;gap:24px}
+  .is-anim .kd-fig{width:min(72vw,42svh);align-self:center;margin-top:4%}
+  .is-anim .kd-steps{margin-top:16px;min-height:9.5em}
+  .is-anim .kd-name{font-size:clamp(28px,8vw,36px)}
+  .is-anim .kd-name small{font-size:14px;margin-bottom:6px}
+  .is-anim .kd-text{font-size:16px;margin-top:8px}
+  .is-anim .kd-head .lead{display:none}
+}
+
+/* 04 医院のこと */
+.st-in{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px}
+.st-body{grid-column:1 / span 5;align-self:center;padding-bottom:120px}
+.st-facts{list-style:none;margin-top:40px;display:grid;gap:28px}
+.st-facts b{display:block;font-size:20px;line-height:1.5}
+.st-figs{grid-column:7 / span 6;margin-right:calc(-1 * var(--bleed));position:relative;padding-bottom:22%}
+.st-main .ph,.st-main img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.st-sub{position:absolute;left:-16%;bottom:0;width:52%;border:10px solid var(--white)}
+.st-sub .ph,.st-sub img{width:100%;aspect-ratio:1;object-fit:cover}
+@media (max-width:767px){
+  .st-in{display:flex;flex-direction:column-reverse}
+  .st-figs{margin:0 calc(-1 * var(--gutter)) 0 auto;width:calc(100% + var(--gutter));padding-bottom:34%}
+  .st-sub{left:var(--gutter);width:56%}
+  .st-body{padding-bottom:0;margin-top:40px}
+}
+
+/* 05 費用と持ち物 */
+.pr{background:var(--surface)}
+.pr-in{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:center}
+.pr-big{position:relative;z-index:1;grid-column:1 / span 6;white-space:nowrap;font-family:var(--ff-num);font-weight:700;font-size:var(--fs-big);line-height:.9;letter-spacing:-.03em}
+.pr-big::after{content:"分";font-family:var(--ff);font-size:.32em;letter-spacing:0;margin-left:.08em}
+.pr-cap{position:relative;z-index:1;margin-top:clamp(40px,5vw,72px);font-size:var(--fs-lead);max-width:16em}
+.pr{position:relative;overflow:hidden}
+.pr-big::before{content:"";position:absolute;z-index:-1;left:-.42em;top:50%;width:1.7em;aspect-ratio:1;border-radius:50%;background:var(--hero);transform:translateY(-52%)}
+.pr-right{grid-column:7 / span 6}
+.pr-table{border-top:2px solid var(--indigo)}
+.pr-table div{display:grid;grid-template-columns:9em 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--indigo)}
+.pr-table dt{font-weight:700}
+.pr-note{margin-top:20px;font-size:var(--fs-small);line-height:1.8}
+@media (max-width:1023px){
+  .pr-in{display:block}
+  .pr-right{margin-top:48px}
+  .pr-table div{grid-template-columns:1fr;gap:4px}
+}
+
+/* 06 CTA */
+.ct{position:relative;overflow:hidden}
+.ct-in{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:center}
+.ct-fig{grid-column:1 / span 5;position:relative;margin-left:calc(-1 * var(--bleed) + 2vw)}
+.ct-fig .ph,.ct-fig img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover}
+.ct-body{grid-column:7 / span 6}
+.ct-h2{font-size:clamp(32px,4.4vw,64px);line-height:1.25}
+.ct-act{margin-top:40px;display:flex;align-items:center;gap:24px}
+.ct-act .btn{min-height:72px;font-size:20px;padding:0 40px;white-space:nowrap}
+.ct-sun{position:relative;flex:none;width:56px;height:56px;border-radius:50%;background:var(--hero)}
+.ct-info{margin-top:36px;display:grid;grid-template-columns:auto 1fr;gap:8px 24px;font-size:15px}
+.ct-info dt{color:var(--sub)}
+@media (max-width:1023px){
+  .ct-in{display:block}
+}
+@media (max-width:767px){
+  .ct-fig{margin:0 0 40px calc(-1 * var(--gutter));width:78vw}
+  .ct-act{gap:16px}
+  .ct-act .btn{flex:1;min-height:64px;font-size:17px;padding:0 16px}
+  .ct-sun{width:44px;height:44px}
+}
+
+/* フッター */
+.ft{background:var(--indigo);color:var(--white);padding:48px 0 56px;font-size:14px}
+.ft p+p{margin-top:8px;opacity:.8;font-size:13px}
+.ft .demo-flash{outline:2px solid var(--lemon);outline-offset:6px}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hd" id="hd">
+  <div class="wrap hd-in">
+    <a class="hd-logo" href="#top" aria-label="こども歯科 あーん トップへ"><b>あーん</b><small>こども歯科</small></a>
+    <nav class="hd-nav" aria-label="ページ内">
+      <a href="#kd">なかよくなる日</a>
+      <a href="#st">医院のこと</a>
+      <a href="#pr">費用</a>
+      <a class="btn" href="#ct">初診を予約</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- 01 FV -->
+<section class="fv" id="top">
+  <div class="wrap fv-in">
+    <div class="fv-copy">
+      <h1 class="fv-h1"><span>こどもの</span><span>「はじめての</span><span><em>はいしゃさん」</em></span></h1>
+      <p class="fv-sub">はじめは無理に治療せず、<wbr>なかよくなる日から</p>
+      <div class="fv-act"><a class="btn" href="#ct">なかよくなる日を予約する</a></div>
+    </div>
+    <div class="fv-vis" aria-hidden="false">
+      <div class="fv-glow" id="fvGlow"></div>
+      <div class="fv-photo" id="fvPhoto">
+        <img src="images/fv-chair.jpg" width="1254" height="1254" alt="診療椅子でサングラスをかけて笑う女の子と、目線を合わせるスタッフ">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 こんな子に -->
+<section class="sec pn" id="pn">
+  <div class="wrap pn-in">
+    <figure class="pn-fig">
+      <img src="images/pn-door.jpg" width="1365" height="1024" alt="医院の入口で、お母さんの足のうしろに隠れる女の子" loading="lazy">
+      <p class="pn-dot">まずは<br>慣れるところから</p>
+    </figure>
+    <div class="pn-body">
+      <h2 class="h2">歯医者と聞くだけで<wbr>固まってしまう子へ</h2>
+      <ul class="pn-list">
+        <li>前の歯医者で泣いてしまい、それから行けていない</li>
+        <li>むし歯が気になるのに、口を開けてくれない</li>
+        <li>いきなり治療になるのが、親も心配</li>
+      </ul>
+      <p class="pn-close">あーんでは、はじめに無理に治療をしません。椅子とライトとスタッフに慣れる「なかよくなる日」から始めます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 見せ場 -->
+<section class="kd" id="kd">
+  <div class="kd-stage" id="kdStage">
+    <div class="wrap kd-in">
+      <div class="kd-left">
+        <div class="kd-head">
+          <h2 class="h2">なかよくなる日の<wbr>約30分</h2>
+          <p class="lead">できたら、そこでおしまい。慣れるまでの回数は、お子さんによって違います。</p>
+        </div>
+        <ol class="kd-steps" id="kdSteps">
+          <li class="kd-step">
+            <img src="images/kd-sit.jpg" width="1024" height="1024" alt="診療椅子に座って、椅子が上がるのを楽しむ女の子" loading="lazy">
+            <h3 class="kd-name">すわってみる</h3>
+            <p class="kd-text">空色の椅子に座って、上がったり下がったり。乗り物みたいに動かしてみます。</p>
+          </li>
+          <li class="kd-step">
+            <img src="images/kd-light.jpg" width="1024" height="1024" alt="サングラスをかけて、ライトを見上げる女の子" loading="lazy">
+            <h3 class="kd-name">ライトをみる</h3>
+            <p class="kd-text">まぶしくないように、サングラスをかけます。お日さまみたいなライトです。</p>
+          </li>
+          <li class="kd-step">
+            <img src="images/kd-mirror.jpg" width="1024" height="1024" alt="手鏡で自分の歯を見て笑う女の子" loading="lazy">
+            <h3 class="kd-name">かがみでみる</h3>
+            <p class="kd-text">あーんと口を開けたら、鏡で自分の歯を一緒に数えます。できたら100点です。</p>
+          </li>
+          <li class="kd-step">
+            <img src="images/kd-talk.jpg" width="1024" height="1024" alt="お母さんにもたれて笑う女の子と、お母さんに話すスタッフ" loading="lazy">
+            <h3 class="kd-name">おうちの人と聞く</h3>
+            <p class="kd-text">最後に、歯の様子と次の進め方をおうちの方にお話しします。急いで治療を決めることはありません。</p>
+          </li>
+        </ol>
+        <ol class="kd-dots" id="kdDots" aria-hidden="true"><li class="on"></li><li></li><li></li><li></li></ol>
+      </div>
+      <div class="kd-fig" aria-hidden="true">
+        <svg class="kd-ring" viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="46.5" pathLength="100"/><circle class="fg" id="kdRing" cx="50" cy="50" r="46.5" pathLength="100" stroke-dasharray="100" stroke-dashoffset="75"/></svg>
+        <div class="kd-win" id="kdWin"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 医院のこと -->
+<section class="sec st" id="st">
+  <div class="wrap st-in">
+    <div class="st-body">
+      <h2 class="h2">泣いても大丈夫な<wbr>半個室</h2>
+      <p class="lead">まわりの目を気にせず、親子で落ち着いて過ごせるように作りました。</p>
+      <ul class="st-facts">
+        <li><b>診療室は半個室</b>お母さんも、となりの椅子で一緒にいられます。</li>
+        <li><b>待合にキッズスペース</b>絵本と積み木があり、きょうだいも一緒に待てます。</li>
+        <li><b>予約は30分ずつ</b>1人ずつ時間をとっているので、急がせません。</li>
+      </ul>
+    </div>
+    <div class="st-figs">
+      <div class="st-main"><img src="images/st-room.jpg" width="1365" height="1024" alt="空色の診療椅子がある明るい半個室" loading="lazy"></div>
+      <div class="st-sub"><img src="images/st-kids.jpg" width="1254" height="1254" alt="絵本と積み木のあるキッズスペース" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 費用と持ち物 -->
+<section class="sec pr" id="pr">
+  <div class="wrap pr-in">
+    <div>
+      <p class="pr-big" aria-label="約30分">30</p>
+      <p class="pr-cap">なかよくなる日は、だいたい30分。保険の診療で受けられます。</p>
+    </div>
+    <div class="pr-right">
+      <h2 class="h2">費用と持ち物</h2>
+      <dl class="pr-table" style="margin-top:28px">
+        <div><dt>初診の費用</dt><dd>保険の診療です。お住まいの地域の、子どもの医療費の助成が使えます</dd></div>
+        <div><dt>持ち物</dt><dd>保険証・医療証・母子手帳（あれば、前の歯科の資料）</dd></div>
+        <div><dt>対象</dt><dd>0歳から12歳まで</dd></div>
+        <div><dt>場所</dt><dd>〇〇駅 徒歩5分（駐車場 3台）</dd></div>
+      </dl>
+      <p class="pr-note">※痛みや腫れがある時は、その日のうちに痛みをとる処置をします。<br>※自己負担の額は、地域の助成と年齢によって変わります。<br>※このページは架空の歯科のサンプルです。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 CTA -->
+<section class="sec ct" id="ct">
+  <div class="wrap ct-in">
+    <figure class="ct-fig"><img src="images/ct-bye.jpg" width="1024" height="1024" alt="手を振って笑顔で帰る女の子と、うしろで笑うお母さん" loading="lazy"></figure>
+    <div class="ct-body">
+      <h2 class="ct-h2">あーんができたら<wbr>今日はおしまい</h2>
+      <p class="lead">はじめての方は、なかよくなる日から予約できます。</p>
+      <div class="ct-act"><a class="btn" href="#ct" data-demo>なかよくなる日を予約する</a><i class="ct-sun" id="ctSun" aria-hidden="true"></i></div>
+      <dl class="ct-info">
+        <dt>診療</dt><dd>9:30–13:00／14:30–18:30<br>水・日・祝は休み</dd>
+        <dt>場所</dt><dd>〇〇駅 徒歩5分</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <p id="demoNote">このページはポートフォリオ用の制作サンプルです。予約の受付はしていません。</p>
+    <p>© こども歯科 あーん（架空）／医院・人物・診療時間はすべて架空です。写真はAIで生成したイメージです。</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hd=document.getElementById('hd'),lastY=0;
+  window.addEventListener('scroll',function(){var y=window.scrollY;if(y>lastY+4&&y>120)hd.classList.add('is-hidden');else if(y<lastY-4)hd.classList.remove('is-hidden');lastY=y},{passive:true});
+  /* サンプルなので、予約ボタンは注記へ */
+  var note=document.getElementById('demoNote');
+  document.querySelectorAll('[data-demo]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();note.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});note.classList.add('demo-flash');setTimeout(function(){note.classList.remove('demo-flash')},1600)})});
+
+  if(typeof gsap==='undefined'||reduce)return;
+  gsap.registerPlugin(ScrollTrigger);
+  document.documentElement.classList.add('is-anim');
+
+  if(typeof Lenis!=='undefined'){
+    var lenis=new Lenis({lerp:.12});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){lenis.raf(t*1000)});
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]:not([data-demo])').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');if(id.length>1&&document.querySelector(id)){e.preventDefault();lenis.scrollTo(id,{offset:id==='#kd'?0:-72})}})});
+  }
+
+  /* 01 FV：光の円が広がり、写真の窓が開く */
+  gsap.timeline({defaults:{ease:'power3.out',duration:.8}})
+    .from('#fvGlow',{scale:.6,opacity:0,duration:1.2,transformOrigin:'50% 50%'})
+    .fromTo('#fvPhoto',{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(50% at 50% 50%)',duration:1.2,ease:'power2.inOut'},'<.15')
+    .from('.fv-h1 span',{yPercent:40,opacity:0,stagger:.08},'<.3')
+    .from('.fv-sub,.fv-act',{y:16,opacity:0,stagger:.08},'<.3');
+
+  /* 02・04・05 の登場（控えめ） */
+  gsap.utils.toArray('.pn-list li,.st-facts li,.pr-table div').forEach(function(el){
+    gsap.from(el,{y:20,opacity:0,duration:.6,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%',toggleActions:'play none none reverse'}});
+  });
+  gsap.from('.pn-dot',{scale:.4,opacity:0,duration:.8,ease:'back.out(1.6)',scrollTrigger:{trigger:'.pn-fig',start:'top 70%',toggleActions:'play none none reverse'}});
+
+  /* 03 見せ場：円の窓の中で場面が入れ替わり、光の輪が1/4ずつ閉じる */
+  var steps=[].slice.call(document.querySelectorAll('#kdSteps .kd-step')),win=document.getElementById('kdWin'),ring=document.getElementById('kdRing'),dots=[].slice.call(document.querySelectorAll('#kdDots li'));
+  var pics=steps.map(function(s,i){var m=s.querySelector('img,.ph').cloneNode(true);m.removeAttribute('role');m.removeAttribute('aria-label');m.removeAttribute('loading');win.appendChild(m);return m});
+  var cur=0,sw=1.2;
+  function show(b,dur){
+    dots.forEach(function(d,i){d.classList.toggle('on',i<=b)});
+    if(!dur){
+      pics.forEach(function(p,i){gsap.set(p,{clipPath:i<=b?'circle(75% at 50% 50%)':'circle(0% at 50% 50%)',zIndex:i})});
+      steps.forEach(function(s,i){gsap.set(s,{autoAlpha:i===b?1:0,y:0})});
+      gsap.set(ring,{strokeDashoffset:100-25*(b+1)});return;
+    }
+    pics.forEach(function(p,i){gsap.to(p,{clipPath:i<=b?'circle(75% at 50% 50%)':'circle(0% at 50% 50%)',duration:dur,ease:'power2.inOut',overwrite:true})});
+    gsap.to(ring,{strokeDashoffset:100-25*(b+1),duration:dur,ease:'power2.inOut',overwrite:true});
+    steps.forEach(function(s,i){
+      if(i===b)gsap.fromTo(s,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:.7,delay:dur*.35,ease:'power3.out',overwrite:true});
+      else gsap.to(s,{autoAlpha:0,y:-16,duration:.3,overwrite:true});
+    });
+  }
+  show(0,0);
+  ScrollTrigger.create({
+    trigger:'#kd',start:'top top',end:'+=240%',pin:'#kdStage',pinSpacing:true,anticipatePin:1,
+    onUpdate:function(self){var p=self.progress,b=p<.25?0:p<.5?1:p<.75?2:3;if(b!==cur){cur=b;show(b,sw)}},
+    onRefresh:function(){show(cur,0)}
+  });
+
+  /* 06 CTA：大きな光の円が、ボタンの横の点まで縮む */
+  var sun=document.getElementById('ctSun');
+  gsap.fromTo(sun,{scale:14,opacity:.0},{scale:1,opacity:1,duration:sw,ease:'power2.inOut',scrollTrigger:{trigger:'.ct-act',start:'top 75%',toggleActions:'play none none reverse'}});
+})();
+</script>
+</body>
+</html>
