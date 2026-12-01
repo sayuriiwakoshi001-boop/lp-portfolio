@@ -3,122 +3,182 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TASU+MIRU LPポートフォリオ</title>
+<title>LP Works｜TASU+MIRU ランディングページ作品集</title>
 <meta name="description" content="TASU+MIRU が制作したランディングページの作品集。画像で魅せるLPと動くLPを、業種別にご覧いただけます。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@600;700&family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
 <style>
-/* 作品が主役の静かな台紙：白地・濃紺の文字・細い罫線。タブで作り方を、チップで業種を切り替える */
+/* 写真が主役の、静かなウェブマガジン：ごく薄いグレーの地・中央の誌名・細い線と英字の見出し・縦のラベル */
 :root{
-  --bg:#FFFFFF; --ink:#1F2A3A; --sub:#5E6672; --line:#D9DCE1; --tint:#F2F3F5; --accent:#C8553D;
-  --ff-head:"Shippori Mincho","Hiragino Mincho ProN",serif;
-  --ff-body:"Noto Sans JP","Hiragino Sans",system-ui,sans-serif;
-  --ff-en:"Inter","Noto Sans JP",sans-serif;
+  --bg:#F5F5F3; --ink:#111111; --sub:#6B6B6B; --line:#D8D8D4; --white:#FFFFFF;
+  --ff-logo:"Bodoni Moda","Didot",serif;
+  --ff-en:"Cormorant Garamond","Times New Roman",serif;
+  --ff-ja:"Noto Sans JP","Hiragino Sans",system-ui,sans-serif;
+  --ff-min:"Noto Serif JP","Hiragino Mincho ProN",serif;
   --max:1240px; --gut:clamp(20px,4vw,56px);
-  color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ff-body);font-size:15px;line-height:1.8;letter-spacing:.04em}
-a{color:inherit}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ff-ja);font-size:15px;line-height:1.8;letter-spacing:.04em}
+a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%;height:auto}
 .wrap{max-width:var(--max);margin:0 auto;padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
-.hd{border-bottom:1px solid var(--line)}
-.hd-in{display:flex;justify-content:space-between;align-items:center;height:64px}
-.hd-brand{font-family:var(--ff-en);font-weight:500;font-size:15px;letter-spacing:.06em;text-decoration:none}
-.hd-note{font-size:12px;color:var(--sub)}
+/* ヘッダー：中央の誌名、その下に業種の帯 */
+.hd{position:sticky;top:0;z-index:20;background:rgba(245,245,243,.96);backdrop-filter:blur(6px)}
+.hd-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:84px;transition:height .3s}
+.hd-l,.hd-r{font-family:var(--ff-en);font-size:15px;letter-spacing:.08em}
+.hd-r{justify-self:end;display:flex;gap:6px;align-items:center}
+.hd-r a{border-bottom:1px solid var(--ink);line-height:1.5}
+.logo{font-family:var(--ff-logo);font-weight:700;font-size:40px;line-height:1;letter-spacing:-.01em;transition:font-size .3s}
+.logo small{display:block;margin-top:4px;font-family:var(--ff-en);font-size:11px;letter-spacing:.32em;text-align:center;font-weight:500}
+.hd-nav{display:flex;justify-content:center;gap:clamp(18px,3vw,44px);padding:6px 0 18px;font-family:var(--ff-en);font-size:19px;letter-spacing:.02em;transition:padding .3s}
+.hd-nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.hd.is-small .hd-top{height:56px}.hd.is-small .logo{font-size:26px}.hd.is-small .logo small{display:none}
+.hd.is-small .hd-nav{padding:0 0 10px;font-size:16px}
 
-.intro{padding-block:clamp(56px,9vw,112px) clamp(40px,6vw,72px)}
-.intro-en{font-family:var(--ff-en);font-weight:300;font-size:clamp(48px,9vw,128px);line-height:.95;letter-spacing:-.03em;margin:0}
-.intro-h1{margin:28px 0 0;font-family:var(--ff-head);font-weight:500;font-size:clamp(22px,2.4vw,32px);line-height:1.5;letter-spacing:.06em;text-wrap:balance}
-.intro-p{margin:16px 0 0;max-width:36em;color:var(--sub);word-break:auto-phrase}
-
-.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-top:8px}
-.tab{appearance:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:18px 28px 16px 0;margin-right:28px;cursor:pointer;text-align:left;color:var(--sub);font:inherit}
-.tab b{display:block;font-family:var(--ff-head);font-weight:500;font-size:clamp(18px,1.8vw,22px);letter-spacing:.06em;color:inherit}
-.tab small{font-family:var(--ff-en);font-size:11px;letter-spacing:.14em}
-.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
-.tab:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-.tab-lead{margin:20px 0 0;color:var(--sub);font-size:14px}
-
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.chip{appearance:none;font:inherit;font-size:13px;padding:6px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:0}
-.chip span{font-family:var(--ff-en);color:var(--sub);margin-left:6px}
-.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.chip[aria-pressed="true"] span{color:var(--bg)}
-.chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-
-.grid{display:grid;gap:48px 32px;margin-top:40px;padding-bottom:clamp(72px,10vw,128px)}
-.grid--comp{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-.grid--motion{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
-.work{min-width:0}
-.work a{text-decoration:none;display:block}
-.work-th{position:relative;overflow:hidden;background:var(--tint);border:1px solid var(--line)}
-.work-th img{width:100%;transition:transform .5s ease}
-.work a:hover .work-th img{transform:scale(1.03)}
-.work a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-.work-meta{margin-top:14px;display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--sub)}
-.work-name{margin:6px 0 0;font-family:var(--ff-head);font-weight:500;font-size:18px;line-height:1.5;letter-spacing:.04em}
-.work-desc{margin:6px 0 0;font-size:13px;line-height:1.75;color:var(--sub);word-break:auto-phrase}
-.work-open{display:inline-block;margin-top:10px;font-size:13px;border-bottom:1px solid var(--ink);line-height:1.6}
-.empty{color:var(--sub);padding:40px 0}
-
-.ft{border-top:1px solid var(--line);padding-block:32px;font-size:12px;color:var(--sub);line-height:1.8}
-@media (max-width:600px){
-  .tab{padding-right:0;margin-right:24px}
-  .grid--comp{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 16px}
-  .grid--motion{grid-template-columns:minmax(0,1fr)}
-  .work-name{font-size:16px}
-  .hd-note{display:none}
+/* FV：大きな写真が切り替わる。左上に白い見出し、左に縦の番号 */
+.hero{position:relative;margin-top:8px}
+.hero-in{position:relative;display:grid;grid-template-columns:44px 1fr;gap:0 18px}
+.hero-num{display:flex;flex-direction:column;gap:10px;padding-top:6px;font-family:var(--ff-en);font-size:13px;color:var(--sub)}
+.hero-num button{appearance:none;border:0;background:none;padding:0 0 0 10px;font:inherit;color:inherit;cursor:pointer;text-align:left;position:relative}
+.hero-num button[aria-current="true"]{color:var(--ink);font-weight:600}
+.hero-num button[aria-current="true"]::before{content:"";position:absolute;left:0;top:50%;width:5px;height:1px;background:var(--ink)}
+.hero-next{margin-top:14px;writing-mode:vertical-rl;font-family:var(--ff-en);font-size:13px;letter-spacing:.1em;color:var(--ink);cursor:pointer;background:none;border:0;padding:0 0 0 2px}
+.hero-view{position:relative;aspect-ratio:16/9;max-height:calc(100svh - 160px);width:100%;overflow:hidden;background:#222}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;display:block}
+.slide.on{opacity:1;z-index:1}
+.slide img{width:100%;height:100%;object-fit:cover;object-position:center top;transform:scale(1.04);transition:transform 6s ease}
+.slide.on img{transform:scale(1)}
+.slide-cap{position:absolute;right:0;bottom:0;z-index:2;width:min(460px,46%);padding:clamp(18px,2vw,28px) clamp(20px,2.4vw,32px);background:var(--white);color:var(--ink)}
+.slide-cap h2{margin:0;font-family:var(--ff-ja);font-weight:700;font-size:clamp(15px,1.3vw,18px);line-height:1.7;letter-spacing:.04em}
+.slide-cap p{margin:10px 0 0;font-size:11px;letter-spacing:.1em;color:var(--sub)}
+.slide-cap p span+span::before{content:"｜";margin:0 .4em}
+@media (max-width:767px){
+  .hd-top{height:60px}.logo{font-size:28px}.logo small{display:none}.hd-l{display:none}.hd-top{grid-template-columns:1fr auto}
+  .hd-nav{justify-content:flex-start;overflow-x:auto;gap:22px;padding:0 var(--gut) 12px;margin:0 calc(-1 * var(--gut));font-size:16px;scrollbar-width:none}
+  .hd-nav::-webkit-scrollbar{display:none}
+  .hd.is-small .hd-nav{padding:0 var(--gut) 10px}
+  .hero-in{grid-template-columns:1fr}
+  .hero-num{flex-direction:row;order:2;padding-top:12px;gap:14px}
+  .hero-next{display:none}
+  .hero-view{aspect-ratio:4/3;max-height:none;margin:0 calc(-1 * var(--gut));width:calc(100% + 2 * var(--gut))}
+  .slide img{object-position:left top}
+  .hero-view{display:grid;aspect-ratio:auto;background:var(--bg)}
+  .slide{position:relative;grid-area:1 / 1}
+  .slide img{aspect-ratio:4/3;height:auto}
+  .slide-cap{position:relative;width:auto;padding:16px var(--gut)}
 }
-@media (prefers-reduced-motion:reduce){.work-th img{transition:none}}
+
+/* 紹介文 */
+.lead{padding-top:clamp(72px,8vw,112px);text-align:center}
+.lead h1{word-break:keep-all;margin:0;font-family:var(--ff-min);font-weight:600;font-size:clamp(22px,2.4vw,30px);line-height:1.7;letter-spacing:.1em}
+.lead p{margin:18px auto 0;max-width:40em;color:var(--sub);font-size:14px;word-break:auto-phrase}
+.lead-kinds{display:flex;justify-content:center;gap:clamp(24px,5vw,72px);margin:36px 0 0;padding:0;list-style:none}
+.lead-kinds li{text-align:center}
+.lead-kinds b{display:block;font-family:var(--ff-en);font-weight:600;font-size:clamp(22px,2.2vw,28px);letter-spacing:.06em;line-height:1.2}
+.lead-kinds span{font-size:13px;color:var(--sub)}
+
+/* セクション：細い線と英字の見出し */
+.sec{padding-top:clamp(64px,8vw,112px)}
+.sec-h{text-align:center;margin:0 0 clamp(28px,3vw,44px)}
+.sec-h::before{content:"";display:block;width:28px;height:2px;background:var(--ink);margin:0 auto 18px}
+.sec-h b{display:block;font-family:var(--ff-en);font-weight:500;font-size:clamp(30px,3vw,40px);line-height:1.1;letter-spacing:.02em}
+.sec-h span{display:block;margin-top:8px;font-size:12px;color:var(--sub);letter-spacing:.2em}
+
+/* カード：写真の左に縦のラベル、下に小さな見出し */
+.row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,1.8vw,24px)}
+.card{min-width:0}
+.card-th{position:relative;aspect-ratio:1/1;overflow:hidden;background:#E6E6E2}
+.card-th img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .6s ease}
+.card.motion .card-th img{object-position:left top}
+.card:hover .card-th img{transform:scale(1.04)}
+.card-th i{position:absolute;left:0;top:0;bottom:0;writing-mode:vertical-rl;padding:10px 6px;font-style:normal;font-family:var(--ff-en);font-size:14px;letter-spacing:.08em;color:#fff;background:rgba(17,17,17,.72)}
+.card h3{margin:12px 0 0;font-size:13px;font-weight:700;line-height:1.7;letter-spacing:.04em}
+.card p{word-break:auto-phrase;margin:4px 0 0;font-size:12px;line-height:1.7;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-meta{margin-top:8px;font-size:11px;color:var(--sub);letter-spacing:.06em;display:flex;flex-wrap:wrap;gap:0 .2em}
+.card-meta span{white-space:nowrap}
+.card-meta span+span::before{content:"｜"}
+.card h3{word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:1023px){.row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:767px){
+  .row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);margin:0 calc(-1 * var(--gut));padding:0 var(--gut) 6px;gap:14px;scrollbar-width:none}
+  .row::-webkit-scrollbar{display:none}
+  .card{flex:0 0 62%;scroll-snap-align:start}
+}
+
+/* 相談 */
+.ct{margin-top:clamp(72px,9vw,128px);background:var(--white);padding:clamp(56px,7vw,96px) 0;text-align:center}
+.ct p{margin:0 auto;max-width:34em;color:var(--sub);font-size:14px;word-break:auto-phrase}
+.ct-btn{display:inline-flex;gap:14px;align-items:center;margin-top:28px;padding:15px 34px;background:var(--ink);color:#fff;font-size:14px;letter-spacing:.12em}
+.ct-btn::after{content:"›";font-family:var(--ff-en);font-size:20px;line-height:1}
+.ct-btn:hover{background:#333}
+.ft{padding:28px 0 36px;font-size:11px;color:var(--sub);line-height:1.8;text-align:center}
+.ft .logo{font-size:24px;color:var(--ink);margin-bottom:10px;display:inline-block}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slide,.slide img,.card-th img,.hd-top,.logo,.hd-nav{transition:none}.slide img{transform:none}}
 </style>
 </head>
 <body>
-<header class="hd">
-  <div class="wrap hd-in">
-    <a class="hd-brand" href="#comp">TASU+MIRU</a>
-    <span class="hd-note">ホームページ・LP制作</span>
+<header class="hd" id="hd">
+  <div class="wrap">
+    <div class="hd-top">
+      <span class="hd-l">Landing Page Works</span>
+      <a class="logo" href="#top" aria-label="TASU+MIRU LP Works トップへ">TASU+MIRU<small>LP WORKS</small></a>
+      <span class="hd-r"><a href="lp-comp/creative/tasumiru-hp/contact.html" target="_blank" rel="noopener">Contact</a></span>
+    </div>
+    <nav class="hd-nav" id="nav" aria-label="業種"></nav>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="intro">
-    <p class="intro-en" aria-hidden="true">LP Works</p>
-    <h1 class="intro-h1">ランディングページの作品集</h1>
-    <p class="intro-p">業種ごとに、画像で魅せるLPと、スクロールに合わせて動くLPをつくっています。掲載している作品は、自社サイトを除いてすべて架空の会社・お店のサンプルです。</p>
+<main id="top">
+  <section class="hero" aria-label="おすすめの作品">
+    <div class="wrap hero-in">
+      <div>
+        <div class="hero-num" id="heroNum" role="group" aria-label="スライドを選ぶ"></div>
+        <button class="hero-next" id="heroNext" type="button">Next</button>
+      </div>
+      <div class="hero-view" id="heroView"></div>
+    </div>
   </section>
 
-  <div class="tabs" role="tablist" aria-label="LPの種類">
-    <button class="tab" role="tab" id="tab-comp" aria-controls="panel" data-kind="comp"><b>画像で魅せるLP</b><small>IMAGE LP</small></button>
-    <button class="tab" role="tab" id="tab-motion" aria-controls="panel" data-kind="motion"><b>動くLP</b><small>MOTION LP</small></button>
-  </div>
-  <p class="tab-lead" id="tabLead"></p>
-  <div class="chips" id="chips" role="group" aria-label="業種で絞り込む"></div>
-  <div id="panel" role="tabpanel"><div class="grid" id="grid"></div></div>
+  <section class="wrap lead">
+    <h1>業種ごとに、<wbr>いちばん伝わる形で</h1>
+    <p>お店や教室の「何が良いのか」が、ひと目で伝わるランディングページをつくっています。掲載している作品は、自社サイトを除いてすべて架空の会社・お店のサンプルです。</p>
+    <ul class="lead-kinds">
+      <li><b>Image LP</b><span>画像で魅せるLP</span></li>
+      <li><b>Motion LP</b><span>スクロールで動くLP</span></li>
+    </ul>
+  </section>
+
+  <div id="secs"></div>
+
+  <section class="ct" id="contact">
+    <div class="wrap">
+      <h2 class="sec-h"><b>Contact</b><span>制作のご相談</span></h2>
+      <p>画像で魅せるLPも、動くLPも、業種と目的に合わせて一から考えます。まずはお気軽にご相談ください。</p>
+      <a class="ct-btn" href="lp-comp/creative/tasumiru-hp/contact.html" target="_blank" rel="noopener">相談する</a>
+    </div>
+  </section>
 </main>
 
 <footer class="ft">
   <div class="wrap">
-    <p>© TASU+MIRU　掲載作品の会社名・人物・価格・声は、自社サイトを除きすべて架空です。写真はAIで生成したイメージです。</p>
+    <span class="logo">TASU+MIRU</span>
+    <p>掲載作品の会社名・人物・価格・声は、自社サイトを除きすべて架空です。写真はAIで生成したイメージです。</p>
   </div>
 </footer>
 
 <script>
 var THEMES=[
-  {id:'food',label:'飲食・食品'},
-  {id:'home',label:'住まい・暮らし'},
-  {id:'beauty',label:'美容・サロン'},
-  {id:'care',label:'医療・福祉'},
-  {id:'school',label:'教室・スクール'},
-  {id:'creative',label:'制作・ビジネス支援'}
+  {id:'home',en:'Home',label:'住まい・暮らし'},
+  {id:'food',en:'Food',label:'飲食・食品'},
+  {id:'beauty',en:'Beauty',label:'美容・サロン'},
+  {id:'care',en:'Care',label:'医療・福祉'},
+  {id:'school',en:'School',label:'教室・スクール'},
+  {id:'creative',en:'Creative',label:'制作・ビジネス支援'}
 ];
-var LEAD={
-  comp:'1枚ずつ作り込んだ画像を縦に並べる販売・申込ページ。Brain・note・講座やお店の予約ページに向いています。',
-  motion:'HTMLで組み、スクロールに合わせて主役が形を変えるページ。スマホでは組み直して表示します。'
-};
 var WORKS=[
   {kind:'comp',theme:'food',name:'御菓子司 月白',desc:'季節の上生菓子の取り寄せページ（架空）',href:'lp-comp/food/wagashi/index.html',th:'thumbs/lp-comp-food-wagashi.jpg'},
   {kind:'comp',theme:'food',name:'Farm & Kitchen ソラノオカ',desc:'海を見下ろす農園レストランの予約ページ（架空）',href:'lp-comp/food/hillcafe/index.html',th:'thumbs/lp-comp-food-hillcafe.jpg'},
@@ -136,40 +196,48 @@ var WORKS=[
   {kind:'motion',theme:'home',name:'リノベーション工房 ほどく',desc:'3LDKの壁が上がって消え、LDK・洗面の隣のWIC・横長の土間に組み直されていく、中古マンションのリノベ相談LP（架空）',href:'lp-motion/home/hodoku/index.html',th:'thumbs/lp-motion-home-hodoku.jpg'},
   {kind:'motion',theme:'creative',name:'VIDEO STUDIO',desc:'カメラのファインダーが開き、企画・撮影・編集の順に映像に色が入っていく動画制作のLP（サンプル）',href:'lp-motion/creative/video-studio/index.html',th:'thumbs/lp-motion-creative-video-studio.jpg'}
 ];
+var HERO=[
+  {img:'hero/hodoku.jpg',name:'リノベーション工房 ほどく'},
+  {img:'hero/wagashi.jpg',name:'御菓子司 月白'},
+  {img:'hero/maehe.jpg',name:'こどもロボット教室 マエヘ'},
+  {img:'hero/nobi.jpg',name:'nobi'},
+  {img:'hero/hillcafe.jpg',name:'Farm & Kitchen ソラノオカ'},
+  {img:'hero/aan.jpg',name:'こども歯科 あーん'},
+  {img:'hero/video.jpg',name:'VIDEO STUDIO',kind:'motion'}
+];
 (function(){
-  var kind='comp',theme='all';
-  var grid=document.getElementById('grid'),chips=document.getElementById('chips'),lead=document.getElementById('tabLead');
-  var tabs=[].slice.call(document.querySelectorAll('.tab'));
-  function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function label(id){for(var i=0;i<THEMES.length;i++)if(THEMES[i].id===id)return THEMES[i].label;return ''}
-  function render(){
-    tabs.forEach(function(t){var on=t.dataset.kind===kind;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
-    document.getElementById('panel').setAttribute('aria-labelledby','tab-'+kind);
-    lead.textContent=LEAD[kind];
-    var list=WORKS.filter(function(w){return w.kind===kind});
-    var used=THEMES.filter(function(t){return list.some(function(w){return w.theme===t.id})});
-    if(theme!=='all'&&!used.some(function(t){return t.id===theme}))theme='all';
-    var h='<button class="chip" type="button" data-theme="all" aria-pressed="'+(theme==='all')+'">すべて<span>'+list.length+'</span></button>';
-    used.forEach(function(t){var n=list.filter(function(w){return w.theme===t.id}).length;h+='<button class="chip" type="button" data-theme="'+t.id+'" aria-pressed="'+(theme===t.id)+'">'+t.label+'<span>'+n+'</span></button>'});
-    chips.innerHTML=h;
-    var shown=list.filter(function(w){return theme==='all'||w.theme===theme});
-    grid.className='grid grid--'+kind;
-    grid.innerHTML=shown.length?shown.map(function(w){
-      var wh=kind==='comp'?'width="600" height="800"':'width="960" height="600"';
-      return '<article class="work"><a href="'+esc(w.href)+'" target="_blank" rel="noopener">'+
-        '<div class="work-th"><img src="'+esc(w.th)+'" '+wh+' alt="'+esc(w.name)+'のファーストビュー" loading="lazy"></div>'+
-        '<p class="work-meta"><span>'+esc(label(w.theme))+'</span></p>'+
-        '<h2 class="work-name">'+esc(w.name)+'</h2>'+
-        '<p class="work-desc">'+esc(w.desc)+'</p>'+
-        '<span class="work-open">ページを見る</span></a></article>';
-    }).join(''):'<p class="empty">この業種の作品は準備中です。</p>';
-  }
-  tabs.forEach(function(t){t.addEventListener('click',function(){kind=t.dataset.kind;theme='all';location.hash=kind;render()})});
-  document.querySelector('.tabs').addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var i=tabs.findIndex(function(t){return t.dataset.kind===kind});var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.click();n.focus()}});
-  chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;theme=b.dataset.theme;render()});
-  function fromHash(){var h=location.hash.replace('#','');if(h==='comp'||h==='motion')kind=h;render()}
-  window.addEventListener('hashchange',fromHash);
-  fromHash();
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function themeOf(id){for(var i=0;i<THEMES.length;i++)if(THEMES[i].id===id)return THEMES[i];return {label:''}}
+  var KIND={comp:{en:'Image LP',ja:'画像で魅せるLP'},motion:{en:'Motion LP',ja:'動くLP'}};
+  /* ナビ */
+  document.getElementById('nav').innerHTML=THEMES.map(function(t){return '<a href="#'+t.id+'">'+t.en+'</a>'}).join('');
+  /* FV */
+  var view=document.getElementById('heroView'),num=document.getElementById('heroNum');
+  var items=HERO.map(function(h){var w=h.kind?WORKS.filter(function(x){return x.name===h.name&&x.kind===h.kind})[0]:WORKS.filter(function(x){return x.name===h.name})[0];return {h:h,w:w}});
+  view.innerHTML=items.map(function(o,i){var w=o.w,t=themeOf(w.theme);
+    return '<a class="slide'+(i?'':' on')+'" href="'+esc(w.href)+'" target="_blank" rel="noopener"'+(i?' tabindex="-1" aria-hidden="true"':'')+'><img src="'+esc(o.h.img)+'" width="1440" height="900" alt="'+esc(w.name)+'のファーストビュー"'+(i?' loading="lazy"':'')+'>'+
+      '<div class="slide-cap"><h2>'+esc(w.desc.replace(/（[^）]*）$/,''))+'</h2><p><span>'+esc(w.name)+'</span><span>'+KIND[w.kind].ja+'</span><span>'+esc(t.label)+'</span></p></div></a>'}).join('');
+  num.innerHTML=items.map(function(o,i){return '<button type="button" aria-label="'+(i+1)+'枚目：'+esc(o.w.name)+'"'+(i?'':' aria-current="true"')+'>'+('0'+(i+1)).slice(-2)+'</button>'}).join('');
+  var slides=[].slice.call(view.children),btns=[].slice.call(num.children),cur=0,timer=null;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(n){cur=(n+slides.length)%slides.length;slides.forEach(function(s,i){var on=i===cur;s.classList.toggle('on',on);s.tabIndex=on?0:-1;if(on)s.removeAttribute('aria-hidden');else s.setAttribute('aria-hidden','true')});btns.forEach(function(b,i){if(i===cur)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
+  function play(){if(reduce)return;clearInterval(timer);timer=setInterval(function(){go(cur+1)},5500)}
+  btns.forEach(function(b,i){b.addEventListener('click',function(){go(i);play()})});
+  document.getElementById('heroNext').addEventListener('click',function(){go(cur+1);play()});
+  view.addEventListener('mouseenter',function(){clearInterval(timer)});view.addEventListener('mouseleave',play);
+  play();
+  /* 業種ごとのセクション */
+  var latest=['リノベーション工房 ほどく','そらのま工務店','こどもロボット教室 マエヘ','一筆舎','こども歯科 あーん'];
+  function card(w){var t=themeOf(w.theme),wh=w.kind==='comp'?'width="600" height="800"':'width="960" height="600"';
+    return '<article class="card '+w.kind+'"><a href="'+esc(w.href)+'" target="_blank" rel="noopener"><div class="card-th"><img src="'+esc(w.th)+'" '+wh+' alt="'+esc(w.name)+'のファーストビュー" loading="lazy"><i>'+KIND[w.kind].en+'</i></div>'+
+      '<h3>'+esc(w.name)+'</h3><p>'+esc(w.desc.replace(/（[^）]*）$/,''))+'</p><div class="card-meta"><span>'+KIND[w.kind].ja+'</span><span>'+esc(t.label)+'</span></div></a></article>'}
+  var h='<section class="sec wrap" id="latest"><h2 class="sec-h"><b>Latest</b><span>新しい作品</span></h2><div class="row">'+
+    latest.map(function(n){return card(WORKS.filter(function(w){return w.name===n})[0])}).join('')+'</div></section>';
+  THEMES.forEach(function(t){var list=WORKS.filter(function(w){return w.theme===t.id});if(!list.length)return;
+    h+='<section class="sec wrap" id="'+t.id+'"><h2 class="sec-h"><b>'+t.en+'</b><span>'+t.label+'</span></h2><div class="row">'+list.map(card).join('')+'</div></section>'});
+  document.getElementById('secs').innerHTML=h;
+  /* ヘッダーを小さく */
+  var hd=document.getElementById('hd');window.addEventListener('scroll',function(){hd.classList.toggle('is-small',window.scrollY>40)},{passive:true});
 })();
 </script>
 </body>
