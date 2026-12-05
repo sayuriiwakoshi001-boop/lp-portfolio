@@ -172,9 +172,12 @@ var THEMES=[
   {id:'beauty',en:'Beauty',label:'美容・サロン'},
   {id:'care',en:'Care',label:'医療・福祉'},
   {id:'school',en:'School',label:'教室・スクール'},
+  {id:'fashion',en:'Fashion',label:'ファッション・アパレル'},
   {id:'creative',en:'Creative',label:'制作・ビジネス支援'}
 ];
 var WORKS=[
+  {kind:'comp',theme:'fashion',name:'ITSUMO',desc:'着るほど、自分の服になる。20〜30代の男女に向けた定番カジュアルの、オンラインショップへ送るブランドLP（架空）',href:'lp-comp/fashion/itsumo/index.html',th:'thumbs/lp-comp-fashion-itsumo.jpg'},
+  {kind:'motion',theme:'fashion',name:'ITSUMO',desc:'巨大な「ITSUMO」の文字が写真の窓になり、スクロールで窓が開いて草原を歩く2人が現れる、定番カジュアルのオンラインショップ集客LP（架空）',href:'lp-motion/fashion/itsumo/index.html',th:'thumbs/lp-motion-fashion-itsumo.jpg'},
   {kind:'comp',theme:'food',name:'御菓子司 月白',desc:'季節の上生菓子の取り寄せページ（架空）',href:'lp-comp/food/wagashi/index.html',th:'thumbs/lp-comp-food-wagashi.jpg'},
   {kind:'comp',theme:'food',name:'Farm & Kitchen ソラノオカ',desc:'海を見下ろす農園レストランの予約ページ（架空）',href:'lp-comp/food/hillcafe/index.html',th:'thumbs/lp-comp-food-hillcafe.jpg'},
   {kind:'comp',theme:'home',name:'実家リフォームの無料相談',desc:'住み慣れた実家を直したい家族向けの相談ページ（架空の工務店）',href:'lp-comp/home/jikka-reform/index.html',th:'thumbs/lp-comp-home-jikka-reform.jpg'},
@@ -222,12 +225,12 @@ var HERO=[
   view.addEventListener('mouseenter',function(){clearInterval(timer)});view.addEventListener('mouseleave',play);
   play();
   /* 業種ごとのセクション */
-  var latest=['リノベーション工房 ほどく','そらのま工務店','こどもロボット教室 マエヘ','一筆舎','こども歯科 あーん'];
+  var latest=[{name:'ITSUMO',kind:'motion'},'ITSUMO','リノベーション工房 ほどく','そらのま工務店','こどもロボット教室 マエヘ'];
   function card(w){var t=themeOf(w.theme),wh=w.kind==='comp'?'width="600" height="800"':'width="960" height="600"';
     return '<article class="card '+w.kind+'"><a href="'+esc(w.href)+'" target="_blank" rel="noopener"><div class="card-th"><img src="'+esc(w.th)+'" '+wh+' alt="'+esc(w.name)+'のファーストビュー" loading="lazy"><i>'+KIND[w.kind].en+'</i></div>'+
       '<h3>'+esc(w.name)+'</h3><p>'+esc(w.desc.replace(/（[^）]*）$/,''))+'</p><div class="card-meta"><span>'+KIND[w.kind].ja+'</span><span>'+esc(t.label)+'</span></div></a></article>'}
   var h='<section class="sec wrap" id="latest"><h2 class="sec-h"><b>Latest</b><span>新しい作品</span></h2><div class="row">'+
-    latest.map(function(n){return card(WORKS.filter(function(w){return w.name===n})[0])}).join('')+'</div></section>';
+    latest.map(function(n){return card(WORKS.filter(function(w){return typeof n==='string'?w.name===n:(w.name===n.name&&w.kind===n.kind)})[0])}).join('')+'</div></section>';
   THEMES.forEach(function(t){var list=WORKS.filter(function(w){return w.theme===t.id});if(!list.length)return;
     h+='<section class="sec wrap" id="'+t.id+'"><h2 class="sec-h"><b>'+t.en+'</b><span>'+t.label+'</span></h2><div class="row">'+list.map(card).join('')+'</div></section>'});
   document.getElementById('secs').innerHTML=h;

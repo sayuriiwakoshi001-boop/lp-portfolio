@@ -1,0 +1,74 @@
+:root{
+  --paper:#FAFAF8; --stone:#EFEEEA; --ink:#1A1A1A; --gray:#7A7A76; --rust:#8E4A33;
+  --col: 560px;
+  --en:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+  --ja:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; color:var(--ink); font-family:var(--ja); font-size:16px; line-height:1.85; background:#E7E6E1}
+img{display:block; max-width:100%; height:auto}
+h1,h2,h3{word-break:auto-phrase; text-wrap:balance; line-break:strict}
+
+.sample-bar{position:sticky; top:0; z-index:20; background:var(--ink); color:var(--paper); text-align:center; font-size:12px; letter-spacing:.06em; line-height:1.4; padding:6px 12px}
+
+.lp{max-width:var(--col); margin:0 auto; background:var(--paper)}
+.sec{margin:0}
+.frame{position:relative; overflow:hidden; aspect-ratio:1024/1792}
+.frame > img{width:100%; height:100%; object-fit:cover}
+.hotspot{position:absolute; display:block; z-index:3}
+.hotspot:focus-visible{outline:3px solid var(--rust); outline-offset:2px}
+.vh{position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
+/* FV：白いフチから写真が浮かび上がる（画像はゆがめない） */
+.fv-motion > img{animation:fv-in 1.8s cubic-bezier(.2,.6,.2,1) both}
+@keyframes fv-in{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none}}
+
+/* スクロールで出る */
+.reveal{opacity:0; transform:translateY(24px); transition:opacity .9s ease, transform .9s ease}
+.reveal.is-in{opacity:1; transform:none}
+
+/* オンラインショップ（デモ） */
+.shop{padding:64px 24px 72px; background:var(--stone); text-align:center}
+.shop-en{margin:0; font-family:var(--en); font-weight:800; letter-spacing:.18em; font-size:12px}
+.shop h2{margin:8px 0 12px; font-weight:400; font-size:26px; letter-spacing:.08em}
+.shop-lead{margin:0 0 24px; color:rgba(26,26,26,.75)}
+.shop-btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:56px; padding:12px 32px; background:var(--ink); color:var(--paper); text-decoration:none; letter-spacing:.06em; font-weight:500}
+.shop-btn:focus-visible{outline:3px solid var(--rust); outline-offset:3px}
+.shop-info{list-style:none; margin:32px 0 0; padding:0; text-align:left; font-size:14px}
+.shop-info li{border-top:1px solid var(--ink); padding:12px 0; display:flex; gap:16px}
+.shop-info li:last-child{border-bottom:1px solid var(--ink)}
+.shop-info span{flex:0 0 84px; font-family:var(--en); font-weight:800; font-size:11px; letter-spacing:.12em; padding-top:3px}
+
+.foot{max-width:var(--col); margin:0 auto; background:var(--ink); color:var(--paper); text-align:center; padding:48px 24px 120px}
+.foot p{margin:0}
+.foot-logo{font-family:var(--en); font-weight:900; font-size:44px; letter-spacing:-.01em; line-height:1}
+.foot-en{margin-top:10px!important; font-family:var(--en); font-weight:500; font-size:11px; letter-spacing:.2em}
+.foot-note{margin-top:24px!important; color:rgba(250,250,248,.72); font-size:13px; line-height:1.8}
+
+/* 追従ボタン（FVを過ぎてから出る） */
+.float-cta{position:fixed; z-index:30; left:50%; bottom:16px; transform:translate(-50%,140%); width:min(calc(100% - 32px), 520px); min-height:56px; display:flex; align-items:center; justify-content:center; gap:10px; background:var(--ink); color:var(--paper); text-decoration:none; letter-spacing:.06em; font-weight:500; box-shadow:0 8px 24px rgba(26,26,26,.22); transition:transform .5s ease, opacity .5s ease; opacity:0; pointer-events:none}
+.float-cta.is-on{transform:translate(-50%,0); opacity:1; pointer-events:auto}
+.float-cta:focus-visible{outline:3px solid var(--rust); outline-offset:3px}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .fv-motion > img{animation:none}
+  .reveal{opacity:1; transform:none; transition:none}
+  .float-cta{transition:none}
+}
+
+/* PC：左右の余白にブランド名とショップへのボタン */
+.side{display:none}
+@media (min-width:1180px){
+  .side{display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; position:fixed; top:0; bottom:0; width:calc((100vw - var(--col))/2); padding:0 40px; z-index:5}
+  .side-l{left:0}
+  .side-r{right:0}
+  .side-logo{margin:0 0 20px; font-family:var(--en); font-weight:900; font-size:64px; letter-spacing:-.02em; line-height:1}
+  .side-copy{margin:0 0 20px; font-size:20px; font-weight:300; line-height:1.9; letter-spacing:.08em}
+  .side-en{margin:0 0 14px; font-family:var(--en); font-weight:800; font-size:12px; letter-spacing:.2em}
+  .side-btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:56px; padding:12px 28px; background:var(--ink); color:var(--paper); text-decoration:none; letter-spacing:.06em; font-weight:500}
+  .side-btn:focus-visible{outline:3px solid var(--rust); outline-offset:3px}
+  .side-info{margin:16px 0 0; font-size:14px; line-height:1.8; color:rgba(26,26,26,.72)}
+  .float-cta{display:none}
+}

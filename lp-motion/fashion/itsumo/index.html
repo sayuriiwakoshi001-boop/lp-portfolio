@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ITSUMO｜着るほど自分の服になる 定番カジュアル（架空のサイト）</title>
+<meta name="description" content="20〜30代の男女に向けた、毎日着るための定番カジュアル「ITSUMO」。シャツジャケット・カーディガン・Tシャツ・ワイドパンツは、すべて男女兼用。※ポートフォリオ用に制作した架空のサイトです。">
+<meta property="og:title" content="ITSUMO｜着るほど自分の服になる（架空のサイト）">
+<meta property="og:description" content="毎日着るための定番カジュアル。オンラインショップで着用写真から選べます。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/fv-meadow.jpg">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231A1A1A'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='34' fill='%23FFFFFF' text-anchor='middle'%3EI%3C/text%3E%3Crect x='14' y='50' width='36' height='3' fill='%238E4A33'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;900&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* 生の色 */
+  --c-white:#FFFFFF; --c-stone:#EFEEEA; --c-ink:#1A1A1A; --c-gray:#66665F; --c-rust:#8E4A33;
+  /* 役割の色 */
+  --page-bg:var(--c-white); --text:var(--c-ink); --text-sub:var(--c-gray);
+  --es-bg:var(--c-stone); --cr-bg:var(--c-white); --mw-bg:var(--c-ink); --mw-text:var(--c-white); --mw-sub:#B9B9B3;
+  --lk-bg:var(--c-white); --qa-bg:var(--c-stone); --ct-bg:var(--c-white);
+  --btn-bg:var(--c-ink); --btn-fg:var(--c-white); --accent:var(--c-rust);
+  --ph:#C6CBCF;
+  /* 文字 */
+  --f-en:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+  --f-ja:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+  --fs-h2:clamp(30px,3.6vw,56px); --fs-h3:clamp(18px,1.6vw,22px); --fs-body:16px; --fs-en:14px; --fs-small:13px;
+  /* 余白 */
+  --max:1440px; --pad:clamp(20px,4vw,64px); --sec:176px; --gap:clamp(20px,2.4vw,32px);
+  /* 動き */
+  --t-react:200ms;
+}
+@media (max-width:767px){ :root{ --sec:96px } }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0; background:var(--page-bg); color:var(--text); font-family:var(--f-ja); font-size:var(--fs-body); line-height:1.9; letter-spacing:.05em; font-weight:400}
+img{display:block; max-width:100%; height:auto}
+a{color:inherit}
+h1,h2,h3{margin:0; font-weight:300; text-wrap:pretty}
+p,dd,td,h3{margin:0; word-break:auto-phrase; text-wrap:pretty}
+.jp-big{word-break:keep-all}
+.wrap{max-width:var(--max); margin:0 auto; padding:0 var(--pad)}
+.en{font-family:var(--f-en); font-weight:900; letter-spacing:-.01em; text-transform:uppercase}
+.vh{position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.btn{display:inline-flex; align-items:center; justify-content:center; min-height:56px; padding:14px 36px; background:var(--btn-bg); color:var(--btn-fg); text-decoration:none; font-weight:500; letter-spacing:.06em; white-space:nowrap; transition:background var(--t-react) ease}
+.btn:hover{background:#333}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-offset:3px}
+.ph{position:relative; background:var(--ph); overflow:hidden}
+.kd-photo > img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.ph > span{position:absolute; inset:0; padding:12px; font-size:11px; line-height:1.5; color:#3a3a3a; overflow:hidden; letter-spacing:0}
+.ph > img{width:100%; height:100%; object-fit:cover}
+
+/* ===== ヘッダー ===== */
+.hd{position:fixed; inset:0 0 auto 0; z-index:50; background:var(--page-bg); transition:transform 400ms ease}
+.hd.is-hide{transform:translateY(-100%)}
+.hd-in{display:flex; align-items:center; gap:32px; height:64px}
+.hd-logo{font-family:var(--f-en); font-weight:900; font-size:22px; letter-spacing:-.01em; text-decoration:none}
+.hd-nav{display:flex; gap:28px; margin-left:auto; font-family:var(--f-en); font-weight:500; font-size:14px; letter-spacing:.04em}
+.hd-nav a{text-decoration:none}
+.hd-nav a:hover{text-decoration:underline; text-underline-offset:4px}
+.hd .btn{min-height:44px; padding:10px 22px; font-size:14px}
+@media (max-width:767px){ .hd-nav{display:none} .hd .btn{margin-left:auto; padding:10px 16px} }
+
+/* ===== FV ===== */
+.fv{min-height:100svh; display:flex; flex-direction:column; justify-content:center; padding:88px 0 clamp(28px,5vh,56px)}
+.fv-word{display:block; width:100%; height:auto; margin:0 0 clamp(20px,3vh,36px)}
+.fv-row{display:grid; grid-template-columns:repeat(12,1fr); gap:var(--gap); align-items:end}
+.fv-h1{grid-column:1 / 8; font-size:var(--fs-h2); line-height:1.2; letter-spacing:.02em}
+.fv-side{grid-column:8 / 13; display:flex; flex-direction:column; align-items:flex-start; gap:16px}
+.fv-cap{font-size:var(--fs-small); color:var(--text-sub); line-height:1.7}
+.fv > .wrap{width:100%}
+.fv-word--sp{display:none}
+@media (max-width:767px){
+  .fv{padding-top:80px}
+  .fv-top{display:grid; grid-template-columns:auto 1fr; gap:20px; align-items:end; margin-bottom:24px}
+  .fv-word--pc{display:none}
+  .fv-word--sp{display:block; height:calc(100svh - 300px); min-height:380px; max-height:640px; width:auto; margin:0}
+  .fv-row{grid-template-columns:1fr; gap:20px}
+  .fv-h1,.fv-side{grid-column:1 / -1}
+  .fv-side .btn{width:100%}
+  .fv-side .fv-cap{display:none}
+}
+.fv-cap--sp{display:none}
+@media (max-width:767px){ .fv-cap--sp{display:block} }
+
+/* ===== STORY（見せ場） ===== */
+.kd{position:relative; min-height:100svh; background:var(--c-ink); overflow:hidden; color:var(--c-white); display:flex; align-items:flex-end}
+.kd-photo{position:absolute; inset:0}
+.kd-photo.ph{background:#8c8a80}
+.kd-photo.ph > span{inset:auto; top:80px; left:12px; right:auto; bottom:auto; width:auto}
+.kd-scrim{position:absolute; inset:0; background:rgba(26,26,26,.38)}
+.kd-veil{position:absolute; inset:0; width:100%; height:100%; display:none; pointer-events:none}
+html.is-anim .kd-veil{display:block}
+.kd-body{position:relative; width:100%; padding-top:var(--sec); padding-bottom:var(--sec)}
+.kd-en{font-family:var(--f-en); font-weight:900; text-transform:uppercase; font-size:clamp(48px,9vw,148px); line-height:.9; letter-spacing:-.03em; margin:0 0 40px}
+.kd-grid{display:grid; grid-template-columns:repeat(12,1fr); gap:var(--gap)}
+.kd-h2{grid-column:1 / 7; font-size:var(--fs-h2); line-height:1.25}
+.kd-txt{grid-column:7 / 12; display:grid; gap:1em; max-width:36em}
+@media (max-width:767px){ .kd-grid{grid-template-columns:1fr} .kd-h2,.kd-txt{grid-column:1 / -1} }
+
+/* ===== 共通の章 ===== */
+.sec{padding:var(--sec) 0}
+.sec-head{display:grid; grid-template-columns:repeat(12,1fr); gap:var(--gap); margin-bottom:64px; align-items:end}
+.sec-en{grid-column:1 / 7; font-family:var(--f-en); font-weight:900; text-transform:uppercase; font-size:var(--fs-h2); line-height:1; letter-spacing:-.02em}
+.sec-h2{grid-column:7 / 13; font-size:var(--fs-h2); line-height:1.25}
+@media (max-width:767px){ .sec-head{grid-template-columns:1fr; margin-bottom:40px} .sec-en,.sec-h2{grid-column:1 / -1} }
+
+/* ESSENTIALS */
+.es{background:var(--es-bg)}
+.es-grid{display:grid; grid-template-columns:repeat(12,1fr); gap:var(--gap); align-items:start}
+.es-photo{grid-column:1 / 7; aspect-ratio:4/5}
+.es-side{grid-column:7 / 13}
+.es-list{ list-style:none; margin:0; padding:0}
+.es-list li{border-top:1px solid var(--c-ink); padding:24px 0 28px; display:grid; grid-template-columns:20px 1fr; gap:0 16px}
+.es-list li:last-child{border-bottom:1px solid var(--c-ink)}
+.es-sw{width:20px; height:20px; margin-top:4px; border:1px solid var(--c-ink)}
+.es-name{font-size:var(--fs-h3); font-weight:500; line-height:1.5}
+.es-name .en{display:block; font-size:var(--fs-en); margin-bottom:2px}
+.es-desc{grid-column:2; color:var(--text-sub); margin-top:6px}
+.es-note{margin-top:24px; color:var(--text-sub)}
+@media (max-width:767px){ .es-grid{grid-template-columns:1fr} .es-photo,.es-side{grid-column:1 / -1} }
+
+/* CRAFT */
+.cr{background:var(--cr-bg)}
+.cr-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:var(--gap)}
+.cr-item .ph{aspect-ratio:1/1; margin-bottom:20px}
+.cr-item h3{font-size:var(--fs-h3); font-weight:500; line-height:1.5}
+.cr-item h3 .en{display:block; font-size:var(--fs-en)}
+.cr-item p{margin-top:8px; color:var(--text-sub)}
+@media (max-width:1023px){ .cr-grid{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:479px){ .cr-grid{grid-template-columns:1fr} }
+
+/* MEN & WOMEN */
+.mw{background:var(--mw-bg); color:var(--mw-text)}
+.mw-photos{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.mw-photos .ph{aspect-ratio:3/4}
+.mw-table{width:100%; border-collapse:collapse; margin-top:48px}
+.mw-table th,.mw-table td{text-align:left; vertical-align:top; padding:16px 16px 16px 0; border-top:1px solid #5a5a56; font-weight:400}
+.mw-table tr:last-child th,.mw-table tr:last-child td{border-bottom:1px solid #5a5a56}
+.mw-table thead th{border-top:0; font-family:var(--f-en); font-weight:900; font-size:var(--fs-en); padding-bottom:12px}
+.mw-table tbody th{color:var(--mw-sub); width:24%; white-space:nowrap}
+.mw-table td{width:38%}
+@media (max-width:599px){ .mw-table{font-size:14px} .mw-table th,.mw-table td{padding-right:10px} }
+.mw-note{margin-top:32px}
+
+/* LOOK */
+.lk{background:var(--lk-bg); overflow:hidden}
+.lk-row{display:flex; gap:var(--gap); list-style:none; margin:0; padding:0 var(--pad) 24px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; max-width:none}
+.lk-row li{flex:0 0 clamp(240px,26vw,380px); scroll-snap-align:start}
+.lk-row li:nth-child(even){margin-top:56px}
+.lk-row .ph{aspect-ratio:3/4; margin-bottom:16px}
+.lk-row .en{font-size:var(--fs-en)}
+.lk-row p{color:var(--text-sub)}
+.lk-hint{margin-top:16px; color:var(--text-sub)}
+
+/* Q&A */
+.qa{background:var(--qa-bg)}
+.qa-list{display:grid; grid-template-columns:1fr 1fr; gap:0 var(--gap); margin:0}
+.qa-item{border-top:1px solid var(--c-ink); padding:24px 0 32px}
+.qa-item dt{font-size:var(--fs-h3); font-weight:500; line-height:1.5}
+.qa-item dd{margin:8px 0 0; color:var(--text-sub)}
+@media (max-width:767px){ .qa-list{grid-template-columns:1fr} }
+
+/* CTA */
+.ct{background:var(--ct-bg); text-align:left}
+.ct-word{display:block; width:100%; height:auto; margin-bottom:48px}
+.ct-grid{display:grid; grid-template-columns:repeat(12,1fr); gap:var(--gap); align-items:start}
+.ct-h2{grid-column:1 / 7; font-size:var(--fs-h2); line-height:1.25}
+.ct-side{grid-column:7 / 13; display:flex; flex-direction:column; gap:24px; align-items:flex-start}
+.ct-info{list-style:none; margin:16px 0 0; padding:0; width:100%}
+.ct-info li{display:flex; gap:16px; border-top:1px solid var(--c-ink); padding:12px 0}
+.ct-info li:last-child{border-bottom:1px solid var(--c-ink)}
+.ct-info .en{flex:0 0 96px; font-size:var(--fs-en); padding-top:2px}
+@media (max-width:767px){ .ct-grid{grid-template-columns:1fr} .ct-h2,.ct-side{grid-column:1 / -1} .ct-side .btn{width:100%} }
+
+/* フッター */
+.ft{background:var(--c-ink); color:var(--c-white); padding:64px 0 48px}
+.ft-logo{font-family:var(--f-en); font-weight:900; font-size:40px; line-height:1; letter-spacing:-.02em}
+.ft-note{margin-top:24px; color:var(--mw-sub)}
+
+/* ===== 動き（JSが動いた時だけ初期状態にする） ===== */
+html.is-anim .fv-word{clip-path:inset(100% 0 0 0)}
+html.is-anim .fv-h1,html.is-anim .fv-side{opacity:0; transform:translateY(24px)}
+html.is-anim .kd-en,html.is-anim .kd-h2,html.is-anim .kd-txt{opacity:0; transform:translateY(40px)}
+html.is-anim .ct-word{clip-path:inset(100% 0 0 0)}
+@media (prefers-reduced-motion: reduce){ .hd{transition:none} }
+</style>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('is-anim')}</script>
+</head>
+<body>
+
+<header class="hd" id="hd">
+  <div class="wrap hd-in">
+    <a class="hd-logo" href="#top" aria-label="ITSUMO トップへ">ITSUMO</a>
+    <nav class="hd-nav" aria-label="ページ内">
+      <a href="#es">Items</a><a href="#cr">Craft</a><a href="#lk">Look</a><a href="#qa">Q&amp;A</a>
+    </nav>
+    <a class="btn" href="#ct">ショップを見る</a>
+  </div>
+</header>
+
+<main>
+  <!-- FV -->
+  <section class="fv" id="top" aria-labelledby="fv-title">
+    <div class="wrap">
+      <div class="fv-top">
+      <svg class="fv-word fv-word--pc" viewBox="0 0 1000 236" role="img" aria-label="ITSUMO。文字の中に、乾いた草原を大股で歩く男女の着用写真">
+        <defs>
+          <clipPath id="fv-clip"><text x="500" y="222" text-anchor="middle" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Inter Tight, Helvetica Neue, Arial, sans-serif" font-weight="900" font-size="290">ITSUMO</text></clipPath>
+        </defs>
+        <g clip-path="url(#fv-clip)">
+          <rect width="1000" height="236" fill="#C6CBCF"/>
+          <image class="fv-img" href="images/fv-meadow.jpg" x="0" y="-60" width="1000" height="360" preserveAspectRatio="xMidYMid slice"/>
+        </g>
+      </svg>
+      <svg class="fv-word fv-word--sp" viewBox="0 0 236 1000" role="img" aria-label="縦に置いたITSUMOの文字の中に、草原を歩く男女の着用写真">
+        <defs>
+          <clipPath id="fv-clip-sp"><text transform="rotate(90 0 0)" x="0" y="-14" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Inter Tight, Helvetica Neue, Arial, sans-serif" font-weight="900" font-size="290">ITSUMO</text></clipPath>
+        </defs>
+        <g clip-path="url(#fv-clip-sp)">
+          <rect width="236" height="1000" fill="#C6CBCF"/>
+          <image class="fv-img-sp" href="images/fv-meadow.jpg" x="-40" y="0" width="316" height="1000" preserveAspectRatio="xMidYMid slice"/>
+        </g>
+      </svg>
+      <p class="fv-cap fv-cap--sp">20〜30代の男女に向けた、毎日着るための定番カジュアルです。<br><br>2026<br>SPRING SUMMER</p>
+      </div>
+      <div class="fv-row">
+        <h1 class="fv-h1 jp-big" id="fv-title">着るほど<wbr>自分の服になる</h1>
+        <div class="fv-side">
+          <p class="fv-cap">20〜30代の男女に向けた、毎日着るための定番カジュアルです。<br>2026 SPRING SUMMER</p>
+          <a class="btn" href="#ct">オンラインショップを見る</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY（見せ場：文字の窓が開く） -->
+  <section class="kd" id="kd" aria-labelledby="kd-title">
+    <div class="kd-photo ph" data-img="fv-meadow.jpg"><img src="images/fv-meadow.jpg" width="1536" height="1024" alt=""></div>
+    <div class="kd-scrim" aria-hidden="true"></div>
+    <svg class="kd-veil" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <mask id="kd-mask" maskUnits="userSpaceOnUse" x="-6000" y="-6000" width="13000" height="13000">
+          <rect x="-6000" y="-6000" width="13000" height="13000" fill="#fff"/>
+          <text class="kd-hole" x="500" y="392" text-anchor="middle" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Inter Tight, Helvetica Neue, Arial, sans-serif" font-weight="900" font-size="290" fill="#000">ITSUMO</text>
+        </mask>
+      </defs>
+      <rect class="kd-cover" x="-6000" y="-6000" width="13000" height="13000" fill="#FFFFFF" mask="url(#kd-mask)"/>
+    </svg>
+    <div class="wrap kd-body">
+      <p class="kd-en" lang="en">Worn in,<br>day by day.</p>
+      <div class="kd-grid">
+        <h2 class="kd-h2 jp-big" id="kd-title">いい服は<wbr>着た時間を<wbr>覚えている</h2>
+        <div class="kd-txt">
+          <p>綿のツイルは、洗うほどやわらかくなり、色もすこしずつ落ち着いていきます。</p>
+          <p>ひじのしわや袖口のあたりには、あなたが過ごした毎日のかたちが残ります。</p>
+          <p>ITSUMO は、流行よりも長く着る時間を考えて、定番の4型をつくりました。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESSENTIALS -->
+  <section class="sec es" id="es" aria-labelledby="es-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-en" lang="en">The Essentials</p>
+        <h2 class="sec-h2 jp-big" id="es-title">定番は<wbr>4枚から<wbr>はじまる</h2>
+      </div>
+      <div class="es-grid">
+        <div class="es-photo ph" data-img="es-flatlay.jpg"><img src="images/es-flatlay.jpg" width="1024" height="1280" alt="赤茶のシャツジャケット、オリーブのカーディガン、白のTシャツ、チャコールのワイドパンツを白い紙の上に平置きした写真" loading="lazy"></div>
+        <div class="es-side">
+          <ul class="es-list">
+            <li><span class="es-sw" style="background:#8E4A33" aria-hidden="true"></span><div><h3 class="es-name"><span class="en">Shirt Jacket</span>シャツジャケット</h3><p class="es-desc">羽織るだけで、きちんと見えます。</p></div></li>
+            <li><span class="es-sw" style="background:#6B6B3A" aria-hidden="true"></span><div><h3 class="es-name"><span class="en">Cardigan</span>カーディガン</h3><p class="es-desc">肩にかけても、さまになります。</p></div></li>
+            <li><span class="es-sw" style="background:#FFFFFF" aria-hidden="true"></span><div><h3 class="es-name"><span class="en">Crew Neck Tee</span>クルーネックTシャツ</h3><p class="es-desc">首元がよれにくい、厚手の天竺です。</p></div></li>
+            <li><span class="es-sw" style="background:#3A3A38" aria-hidden="true"></span><div><h3 class="es-name"><span class="en">Wide Pants</span>ワイドパンツ</h3><p class="es-desc">脚の線を拾わない、まっすぐなシルエットです。</p></div></li>
+          </ul>
+          <p class="es-note">どのアイテムも男女兼用です。サイズと色はオンラインショップでご覧いただけます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRAFT -->
+  <section class="sec cr" id="cr" aria-labelledby="cr-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-en" lang="en">Made to last</p>
+        <h2 class="sec-h2 jp-big" id="cr-title">見えないところに<wbr>手間をかける</h2>
+      </div>
+      <div class="cr-grid">
+        <article class="cr-item">
+          <div class="ph" data-img="cr-twill.jpg"><img src="images/cr-twill.jpg" width="1024" height="1024" alt="生成りのコットンツイルの斜めの織り目の接写" loading="lazy"></div>
+          <h3><span class="en">Cotton Twill</span>目のつまった綿のツイル</h3>
+          <p>洗うほど、やわらかく育ちます。</p>
+        </article>
+        <article class="cr-item">
+          <div class="ph" data-img="cr-stitch.jpg"><img src="images/cr-stitch.jpg" width="1024" height="1024" alt="赤茶のシャツジャケットの袖口に並ぶ、二本のステッチの接写" loading="lazy"></div>
+          <h3><span class="en">Double Stitch</span>二本の糸で縫いとめる</h3>
+          <p>よく動く袖口や脇も、ほつれにくくしています。</p>
+        </article>
+        <article class="cr-item">
+          <div class="ph" data-img="cr-button.jpg"><img src="images/cr-button.jpg" width="1254" height="1254" alt="チャコールの生地に付いた厚みのある白い貝ボタンの接写" loading="lazy"></div>
+          <h3><span class="en">Shell Button</span>厚みのある貝ボタン</h3>
+          <p>長く使っても、割れにくい素材です。</p>
+        </article>
+        <article class="cr-item">
+          <div class="ph" data-img="cr-finish.jpg"><img src="images/cr-finish.jpg" width="1024" height="1024" alt="裏返した白いTシャツの、布で包んだ縫い代と襟ぐりの始末の接写" loading="lazy"></div>
+          <h3><span class="en">Clean Finish</span>裏返してもきれいな縫い代</h3>
+          <p>肌に当たる内側まで整えました。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEN & WOMEN -->
+  <section class="sec mw" id="mw" aria-labelledby="mw-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-en" lang="en">Same piece</p>
+        <h2 class="sec-h2 jp-big" id="mw-title">ひとつの服を<wbr>ふたりで</h2>
+      </div>
+      <div class="mw-photos">
+        <div class="ph" data-img="mw-men.jpg"><img src="images/mw-men.jpg" width="1024" height="1365" alt="明るいグレーのスタジオで、赤茶のシャツジャケットの前を開け、白のTシャツとチャコールのワイドパンツで歩き出す男性" loading="lazy"></div>
+        <div class="ph" data-img="mw-women.jpg"><img src="images/mw-women.jpg" width="1024" height="1365" alt="同じスタジオで、同じ赤茶のシャツジャケットを袖をまくって羽織り、生成りのワイドパンツで立つ女性" loading="lazy"></div>
+      </div>
+      <table class="mw-table">
+        <caption class="vh">シャツジャケットの男女の着こなしの比較</caption>
+        <thead><tr><th scope="col"><span class="vh">項目</span></th><th scope="col">Men</th><th scope="col">Women</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">着用サイズ</th><td>M</td><td>M</td></tr>
+          <tr><th scope="row">着こなし</th><td>前を開けて、Tシャツと合わせる</td><td>袖をまくって、ゆるく羽織る</td></tr>
+          <tr><th scope="row">見え方</th><td>肩がきれいに落ちる</td><td>ゆったり大きめに着られる</td></tr>
+        </tbody>
+      </table>
+          </div>
+  </section>
+
+  <!-- LOOK -->
+  <section class="sec lk" id="lk" aria-labelledby="lk-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-en" lang="en">Lookbook 2026 SS</p>
+        <h2 class="sec-h2 jp-big" id="lk-title">定番を<wbr>何通りにも<wbr>着る</h2>
+      </div>
+    </div>
+    <ul class="lk-row" aria-label="着用写真（横にスクロールできます）">
+      <li><div class="ph" data-img="lk-01.jpg"><img src="images/lk-01.jpg" width="1024" height="1365" alt="コンクリートの壁にもたれ、オリーブのカーディガンを1枚で着た女性" loading="lazy"></div><p class="en">Look A</p><p>カーディガンを1枚で着る</p></li>
+      <li><div class="ph" data-img="lk-02.jpg"><img src="images/lk-02.jpg" width="1024" height="1365" alt="コンクリートの前を、カーディガンを羽織って歩く男性" loading="lazy"></div><p class="en">Look B</p><p>カーディガンを羽織る</p></li>
+      <li><div class="ph" data-img="lk-03.jpg"><img src="images/lk-03.jpg" width="1024" height="1365" alt="白いシャツの肩にオリーブのカーディガンをかけ、袖を胸の前で結んだ女性の横顔" loading="lazy"></div><p class="en">Look C</p><p>カーディガンを肩にかける</p></li>
+      <li><div class="ph" data-img="lk-04.jpg"><img src="images/lk-04.jpg" width="1024" height="1365" alt="草原で風を受けて立つ、赤茶のシャツジャケットとチャコールのワイドパンツの胸から下" loading="lazy"></div><p class="en">Look D</p><p>シャツジャケットを外で羽織る</p></li>
+      <li><div class="ph" data-img="lk-05.jpg"><img src="images/lk-05.jpg" width="1024" height="1365" alt="コンクリートの階段に座る、白のTシャツとワイドパンツの女性" loading="lazy"></div><p class="en">Look E</p><p>Tシャツとワイドパンツで</p></li>
+    </ul>
+    <div class="wrap"><p class="lk-hint">横にスクロールすると、ほかの着こなしも見られます。</p></div>
+  </section>
+
+  <!-- Q&A -->
+  <section class="sec qa" id="qa" aria-labelledby="qa-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-en" lang="en">Questions</p>
+        <h2 class="sec-h2 jp-big" id="qa-title">買う前に<wbr>気になること</h2>
+      </div>
+      <dl class="qa-list">
+        <div class="qa-item"><dt>男女どちらでも着られますか？</dt><dd>はい。どのアイテムも男女兼用です。女性はワンサイズ下もおすすめです。</dd></div>
+        <div class="qa-item"><dt>家で洗えますか？</dt><dd>洗濯機で洗えます。ネットに入れて、陰干ししてください。</dd></div>
+        <div class="qa-item"><dt>サイズに迷ったら？</dt><dd>ショップの各ページに、男女それぞれの着用サイズを載せています。</dd></div>
+        <div class="qa-item"><dt>色落ちはしますか？</dt><dd>赤茶とオリーブは、洗うほどすこしずつ落ち着いた色になります。</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="sec ct" id="ct" aria-labelledby="ct-title">
+    <div class="wrap">
+      <svg class="ct-word" viewBox="0 0 1000 236" role="img" aria-label="ITSUMO。文字の中に、赤茶のシャツジャケットを着て歩くモデルの写真">
+        <defs>
+          <clipPath id="ct-clip"><text x="500" y="222" text-anchor="middle" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Inter Tight, Helvetica Neue, Arial, sans-serif" font-weight="900" font-size="290">ITSUMO</text></clipPath>
+        </defs>
+        <g clip-path="url(#ct-clip)">
+          <rect width="1000" height="236" fill="#C6CBCF"/>
+          <image href="images/ct-walk.jpg" x="0" y="-40" width="1000" height="320" preserveAspectRatio="xMidYMid slice"/>
+        </g>
+      </svg>
+      <div class="ct-grid">
+        <h2 class="ct-h2 jp-big" id="ct-title">明日、<wbr>なに着よう？</h2>
+        <div class="ct-side">
+          <p>迷ったら、定番から1着を選んでみてください。ショップでは全アイテムに、男女それぞれの着用写真を載せています。</p>
+          <a class="btn" href="#ct" data-demo>オンラインショップを見る</a>
+          <ul class="ct-info">
+            <li><span class="en">Shop</span><span>【オンラインショップのURL】</span></li>
+            <li><span class="en">Shipping</span><span>【送料・お届け日数】</span></li>
+            <li><span class="en">Returns</span><span>【返品・交換の条件】</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <p class="ft-logo">ITSUMO</p>
+    <p class="ft-note">※本ページはポートフォリオ用に制作した架空のサイトです。実在の企業・団体・サービスとは関係ありません。写真はAIで生成したイメージです。</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const anim = root.classList.contains('is-anim') && window.gsap && window.ScrollTrigger;
+
+  // ヘッダー：下へ動かす間は隠し、上へ戻したら出す
+  const hd = document.getElementById('hd');
+  let lastY = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    hd.classList.toggle('is-hide', y > lastY && y > 120);
+    lastY = y;
+  }, { passive: true });
+
+  // デモなのでショップへは移動しない
+  document.querySelectorAll('[data-demo]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault(); a.textContent = 'サンプルのため、ショップはありません';
+  }));
+
+  if (!anim) { root.classList.remove('is-anim'); return; }
+  gsap.registerPlugin(ScrollTrigger);
+
+  // FV の登場：文字の窓が下から開く
+  gsap.timeline({ defaults: { ease: 'power3.out' } })
+    .to('.fv-word', { clipPath: 'inset(0% 0 0 0)', duration: 1.2 })
+    .to('.fv-h1, .fv-side', { opacity: 1, y: 0, duration: 0.8, stagger: 0.12 }, '-=0.5');
+  // 窓の中の写真だけパララックス
+  gsap.to('.fv-img', { attr: { y: -110 }, ease: 'none', scrollTrigger: { trigger: '.fv', start: 'top top', end: 'bottom top', scrub: true } });
+
+  // 見せ場：白い面にあいた ITSUMO の穴が開き、全面の写真になる
+  const tl = gsap.timeline({ paused: true })
+    .fromTo('.kd-hole', { scale: 1 }, { scale: 9, svgOrigin: '560 300', duration: 1.4, ease: 'power2.inOut' })
+    .to('.kd-cover', { opacity: 0, duration: 0.6, ease: 'none' }, 0.8)
+    .to('.kd-en, .kd-h2, .kd-txt', { opacity: 1, y: 0, duration: 0.8, stagger: 0.15, ease: 'power3.out' }, 1.1);
+  ScrollTrigger.create({
+    trigger: '.kd', start: 'top 65%',
+    onEnter: () => tl.play(), onLeaveBack: () => tl.reverse()
+  });
+
+  // CTA：もう一度、文字の窓（FV と呼応）
+  gsap.to('.ct-word', { clipPath: 'inset(0% 0 0 0)', duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.ct', start: 'top 70%', toggleActions: 'play none none reverse' } });
+})();
+</script>
+</body>
+</html>
